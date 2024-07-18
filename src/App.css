@@ -1,5 +1,6 @@
 .App {
   text-align: center;
+  font-size: 20pt;
 }
 
 .App-logo {
@@ -7,6 +8,11 @@
   pointer-events: none;
 }
 
+.pagelinks{
+  font-family: 'Comic Sans';
+  padding: 20px;
+  color: white;
+}
 @media (prefers-reduced-motion: no-preference) {
   .App-logo {
     animation: App-logo-spin infinite 20s linear;

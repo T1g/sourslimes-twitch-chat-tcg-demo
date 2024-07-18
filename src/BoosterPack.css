@@ -1,0 +1,64 @@
+.booster_pack_container{
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+}
+.booster_pack{
+    width: 150px;
+    height: 400px;
+    user-select: none;
+    margin-top: 50px;
+}
+.booster_pack_top{
+    height: 32px;
+    width: 150px;
+}
+.booster_pack_bottom{
+    width: 150px;
+    height: 288px;
+    background-color: green;
+}
+.open_text{
+    height: 80px;
+    width: 350px;
+    position: absolute;
+    right: 0;
+    left: 0;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.swiper {
+    position: absolute;
+    right: 0;
+    left: 0;
+    margin-left: auto;
+    margin-right: auto;
+    height: 32px;
+    overflow: hidden;
+    width: 150px;
+  }
+  .backPaper {
+    width: 150px;
+    height: 32px;
+    position: absolute;
+    left: 0;
+    background: yellow;
+    z-index: 5;
+    box-shadow: 4px 5px 15px -2px rgba(0,0,0,0.4);
+  }
+  .frontPaper {
+    width: 150px;
+    height: 32px;
+    position: absolute; 
+    background: red;
+  }
+
+  .card{
+    width: 150px;
+    height: 288px;
+    background-color: blue;
+  }

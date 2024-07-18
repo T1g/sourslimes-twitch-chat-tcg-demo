@@ -1,23 +1,33 @@
-import React from 'react';
-import logo from './logo.svg';
 import './App.css';
+import {
+  BrowserRouter as Router,
+  Routes,
+  Link,
+  Route,
+} from "react-router-dom";
+import BoosterPack from './BoosterPack';
+import Home from './Home';
+import CardCollection from './CardCollection';
 
 function App() {
   return (
     <div className="App">
       <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
+        <Router>
+          <header style={{paddingBottom: '20px'}}>
+          <Link to='/boosterpack' className='pagelinks' onClick={()=> {}}>
+            <button>Open Booster Pack</button>
+          </Link>
+          <Link to='/collection' className='pagelinks' onClick={()=> {}}>
+            <button>View Obtained Cards</button>
+          </Link>
+          </header>
+          <Routes>
+            <Route path="/" element={<Home />}/>
+            <Route path="/boosterpack" element={<BoosterPack />}/>
+            <Route path="/collection" element={<CardCollection />}/>
+          </Routes>
+        </Router>
       </header>
     </div>
   );
