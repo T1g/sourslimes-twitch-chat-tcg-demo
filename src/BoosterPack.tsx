@@ -1,7 +1,8 @@
 import { useDrag, useGesture } from 'react-use-gesture';
 import { useSpring, useTransition, useChain, animated, to } from 'react-spring';
 import './BoosterPack.css'
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
+import { getUserCardList} from './TwitchHelper';
 
 export default function BoosterPack(key, action) {
     const [text, setText] = useState<String>("Tear to Open the Booster Pack")
@@ -12,6 +13,28 @@ export default function BoosterPack(key, action) {
     const cardPos3 = useSpring({ from: { x: -500, y: -864, opacity: 0 }, to: { x: 40, y: -864, opacity: 1 }, delay: 2000, pause: !opened });
     const cardPos4 = useSpring({ from: { x: -500, y: -1152, opacity: 0 }, to: { x: 220, y: -1152, opacity: 1 }, delay: 2000, pause: !opened });
     const cardPos5 = useSpring({ from: { x: -500, y: -1440, opacity: 0 }, to: { x: 400, y: -1440, opacity: 1 }, delay: 2000, pause: !opened });
+    // const [userName, setUserName] = useState<String>("");
+    // const [userId, setUserId] = useState<String>("");
+    // const [channelName, setChannelName] = useState<String>("");
+    // const [channelId, setChannelId] = useState<String>("");
+
+    useEffect(()=>{
+        // const {user_name, user_id} = getUserNameAndID();
+        // const {channel_name, channel_id} = getChannelNameAndID();
+
+        getUserCardList();
+
+        // setUserName(user_name);
+        // setUserId(user_id);
+        // setChannelName(channel_name);
+        // setChannelId(channel_id);
+
+        // console.log("Username: ", user_name);
+        // console.log("User ID: ", user_id);
+        // console.log("Streamer Username: ", channel_name);
+        // console.log("Streamer ID: ", channel_id);
+    },[]);
+
 
     function getRandomInt(max: number) {
         return Math.floor(Math.random() * max);
@@ -86,7 +109,7 @@ export default function BoosterPack(key, action) {
                 userSelect: 'none',
                 opacity: cardPos1.opacity
             }}>
-                {getRandomInt(100)}
+                {getRandomInt(50)}
             </animated.div>
             <animated.div {...cardPos2} className='card' style={{
                 y: cardPos2.y,
@@ -95,7 +118,7 @@ export default function BoosterPack(key, action) {
                 userSelect: 'none',
                 opacity: cardPos2.opacity
             }}>
-                {getRandomInt(100)}
+                {getRandomInt(50)}
             </animated.div>
             <animated.div {...cardPos3} className='card' style={{
                 y: cardPos3.y,
@@ -104,7 +127,7 @@ export default function BoosterPack(key, action) {
                 userSelect: 'none',
                 opacity: cardPos3.opacity
             }}>
-                {getRandomInt(100)}
+                {getRandomInt(50)}
             </animated.div>
             <animated.div {...cardPos4} className='card' style={{
                 y: cardPos4.y,
@@ -113,7 +136,7 @@ export default function BoosterPack(key, action) {
                 userSelect: 'none',
                 opacity: cardPos4.opacity
             }}>
-                {getRandomInt(100)}
+                {getRandomInt(50)}
             </animated.div>
             <animated.div {...cardPos5} className='card' style={{
                 y: cardPos5.y,
@@ -122,7 +145,7 @@ export default function BoosterPack(key, action) {
                 userSelect: 'none',
                 opacity: cardPos5.opacity
             }}>
-                {getRandomInt(100)}
+                {getRandomInt(50)}
             </animated.div>
         </div>
     </div>

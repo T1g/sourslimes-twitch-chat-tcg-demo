@@ -8,6 +8,7 @@ import {
 import BoosterPack from './BoosterPack';
 import Home from './Home';
 import CardCollection from './CardCollection';
+import { useTwitchScript } from './TwitchHelper';
 
 function App() {
   return (
