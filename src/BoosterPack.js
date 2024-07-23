@@ -2,41 +2,77 @@ import { useDrag, useGesture } from 'react-use-gesture';
 import { useSpring, useTransition, useChain, animated, to } from 'react-spring';
 import './BoosterPack.css'
 import { useEffect, useState } from 'react';
-import { getUserCardList} from './TwitchHelper';
 
 export default function BoosterPack(key, action) {
-    const [text, setText] = useState<String>("Tear to Open the Booster Pack")
-    const [opened, setOpened] = useState<Boolean>(false)
+    const [text, setText] = useState("Tear to Open the Booster Pack");
+    const [opened, setOpened] = useState(false);
+    const [cardsOwned, setCardsOwned] = useState();
     const boosterPos = useSpring({ from: { x: 0, y: 0 }, to: { x: -500, y: 0 }, delay: 1000, pause: !opened });
     const cardPos1 = useSpring({ from: { x: -500, y: -288, opacity: 0 }, to: { x: -320, y: -288, opacity: 1 }, delay: 2000, pause: !opened });
     const cardPos2 = useSpring({ from: { x: -500, y: -576, opacity: 0 }, to: { x: -140, y: -576, opacity: 1 }, delay: 2000, pause: !opened });
     const cardPos3 = useSpring({ from: { x: -500, y: -864, opacity: 0 }, to: { x: 40, y: -864, opacity: 1 }, delay: 2000, pause: !opened });
     const cardPos4 = useSpring({ from: { x: -500, y: -1152, opacity: 0 }, to: { x: 220, y: -1152, opacity: 1 }, delay: 2000, pause: !opened });
     const cardPos5 = useSpring({ from: { x: -500, y: -1440, opacity: 0 }, to: { x: 400, y: -1440, opacity: 1 }, delay: 2000, pause: !opened });
-    // const [userName, setUserName] = useState<String>("");
-    // const [userId, setUserId] = useState<String>("");
-    // const [channelName, setChannelName] = useState<String>("");
-    // const [channelId, setChannelId] = useState<String>("");
+    const bearerPrefix = 'Bearer ';
+    const queryURL = 'https://pma02bw842.execute-api.us-east-2.amazonaws.com/TTCT-API/Query';
 
-    useEffect(()=>{
-        // const {user_name, user_id} = getUserNameAndID();
-        // const {channel_name, channel_id} = getChannelNameAndID();
+    const [cardValue1, setCardValue1] = useState();
+    const [cardValue2, setCardValue2] = useState();
+    const [cardValue3, setCardValue3] = useState();
+    const [cardValue4, setCardValue4] = useState();
+    const [cardValue5, setCardValue5] = useState();
+
+
+
+    function getUserCardList() {
+        window.Twitch.ext.onAuthorized(async (auth) => {
+            if (!window.Twitch.ext.viewer.isLinked) return;
+            console.log(auth);
+            const queryResponse = await fetch(queryURL, {
+                type: 'GET',
+                method: 'GET',
+                url: queryURL,
+                contentType: 'application/json',
+                headers: {
+                    Authorization: bearerPrefix + auth.token,
+                }
+            });
+            const queryBody = await queryResponse.json();
+            console.log("GET Query Body:");
+            console.log(queryBody);
+            setCardsOwned(queryBody);
+        })
+    }
+
+    function saveUserCardList(newList){
+        window.Twitch.ext.onAuthorized(async (auth) => {
+            if (!window.Twitch.ext.viewer.isLinked) return;
+            console.log(auth);
+            const queryResponse = await fetch(queryURL, {
+                type: 'PUT',
+                method: 'PUT',
+                url: queryURL,
+                contentType: 'application/json',
+                headers: {
+                    Authorization: bearerPrefix + auth.token,
+                },
+                body:JSON.stringify(newList),
+            });
+            const queryBody = await queryResponse.json();
+            console.log("PUT Query Body:");
+            console.log(queryBody);
+            setCardsOwned(queryBody);
+        })
+        
+    }
+
+    useEffect(() => {
 
         getUserCardList();
-
-        // setUserName(user_name);
-        // setUserId(user_id);
-        // setChannelName(channel_name);
-        // setChannelId(channel_id);
-
-        // console.log("Username: ", user_name);
-        // console.log("User ID: ", user_id);
-        // console.log("Streamer Username: ", channel_name);
-        // console.log("Streamer ID: ", channel_id);
-    },[]);
+    }, []);
 
 
-    function getRandomInt(max: number) {
+    function getRandomInt(max) {
         return Math.floor(Math.random() * max);
     }
 
@@ -44,11 +80,45 @@ export default function BoosterPack(key, action) {
         console.log("OPENED PACK");
         setText("You got Cards!");
         setOpened(true);
+
+        let card1 = getRandomInt(50);
+        let card2 = getRandomInt(50);
+        let card3 = getRandomInt(50);
+        let card4 = getRandomInt(50);
+        let card5 = getRandomInt(50);
+
+
+        setCardValue1(card1);
+        setCardValue2(card2);
+        setCardValue3(card3);
+        setCardValue4(card4);
+        setCardValue5(card5);
+
+        console.log("Cards Owned Before Pull: ");
+        console.log(cardsOwned);
+
+        console.log("cards pulled: " + card1 + ", " + card2 + ", " + card3 + ", " + card4 + ", " + card5);
+
+        let newCardsOwned = cardsOwned;
+
+        newCardsOwned[card1] = newCardsOwned[card1] + 1;
+        newCardsOwned[card2] = newCardsOwned[card2] + 1;
+        newCardsOwned[card3] = newCardsOwned[card3] + 1;
+        newCardsOwned[card4] = newCardsOwned[card4] + 1;
+        newCardsOwned[card5] = newCardsOwned[card5] + 1;
+
+
+        console.log("Cards Owned After Pull");
+        console.log(newCardsOwned);
+
+        setCardsOwned(newCardsOwned);
+        saveUserCardList(newCardsOwned);
+
     };
 
 
     function TearOpenBoosterPack({ action, children }) {
-        const [tearX, setTearX] = useState<number>(0);
+        const [tearX, setTearX] = useState(0);
 
         const bindSwipe = useGesture(
             {
@@ -109,7 +179,7 @@ export default function BoosterPack(key, action) {
                 userSelect: 'none',
                 opacity: cardPos1.opacity
             }}>
-                {getRandomInt(50)}
+                {cardValue1}
             </animated.div>
             <animated.div {...cardPos2} className='card' style={{
                 y: cardPos2.y,
@@ -118,7 +188,7 @@ export default function BoosterPack(key, action) {
                 userSelect: 'none',
                 opacity: cardPos2.opacity
             }}>
-                {getRandomInt(50)}
+                {cardValue2}
             </animated.div>
             <animated.div {...cardPos3} className='card' style={{
                 y: cardPos3.y,
@@ -127,7 +197,7 @@ export default function BoosterPack(key, action) {
                 userSelect: 'none',
                 opacity: cardPos3.opacity
             }}>
-                {getRandomInt(50)}
+                {cardValue3}
             </animated.div>
             <animated.div {...cardPos4} className='card' style={{
                 y: cardPos4.y,
@@ -136,7 +206,7 @@ export default function BoosterPack(key, action) {
                 userSelect: 'none',
                 opacity: cardPos4.opacity
             }}>
-                {getRandomInt(50)}
+                {cardValue4}
             </animated.div>
             <animated.div {...cardPos5} className='card' style={{
                 y: cardPos5.y,
@@ -145,7 +215,7 @@ export default function BoosterPack(key, action) {
                 userSelect: 'none',
                 opacity: cardPos5.opacity
             }}>
-                {getRandomInt(50)}
+                {cardValue5}
             </animated.div>
         </div>
     </div>
