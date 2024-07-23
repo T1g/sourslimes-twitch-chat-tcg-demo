@@ -1,0 +1,58 @@
+.card_list_view_container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.card_list_view {
+    display: flex;
+}
+
+.card {
+    width: 150px;
+    height: 288px;
+    background-color: blue;
+    margin-left: 15px;
+    margin-right: 15px;
+}
+.card2 {
+    width: 150px;
+    height: 288px;
+    background-color: red;
+    margin-left: 15px;
+    margin-right: 15px;
+}
+.page_left_button {
+    height: 50px;
+    width: 100px;
+    position: absolute;
+    left: 300px;
+    top: 480px;
+}
+
+.page_right_button {
+    height: 50px;
+    width: 100px;
+    top: 480px;
+    position: absolute;
+    right: 300px;
+}
+
+.page_number {
+    height: 50px;
+    width: 100px;
+    top: 490px;
+    position: absolute;
+    left: 0;
+    right: 0;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.card_number {
+    margin-top: 10px;
+}
+
+.card_owned_number {
+    margin-top: 210px;
+}

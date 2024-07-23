@@ -7,8 +7,8 @@ import {
 } from "react-router-dom";
 import BoosterPack from './BoosterPack';
 import Home from './Home';
-import CardCollection from './CardCollection';
 import { useTwitchScript } from './TwitchHelper';
+import CardListView from './CardListView';
 
 function App() {
   return (
@@ -26,7 +26,7 @@ function App() {
           <Routes>
             <Route path="/" element={<Home />}/>
             <Route path="/boosterpack" element={<BoosterPack />}/>
-            <Route path="/collection" element={<CardCollection />}/>
+            <Route path="/collection" element={<CardListView />}/>
           </Routes>
         </Router>
       </header>

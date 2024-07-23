@@ -22,8 +22,6 @@ export default function BoosterPack(key, action) {
     const [cardValue4, setCardValue4] = useState();
     const [cardValue5, setCardValue5] = useState();
 
-
-
     function getUserCardList() {
         window.Twitch.ext.onAuthorized(async (auth) => {
             if (!window.Twitch.ext.viewer.isLinked) return;
@@ -111,7 +109,7 @@ export default function BoosterPack(key, action) {
         console.log("Cards Owned After Pull");
         console.log(newCardsOwned);
 
-        setCardsOwned(newCardsOwned);
+        // setCardsOwned(newCardsOwned);
         saveUserCardList(newCardsOwned);
 
     };
@@ -123,7 +121,7 @@ export default function BoosterPack(key, action) {
         const bindSwipe = useGesture(
             {
                 onDrag: ({ down, movement: [mx, my], velocity }) => {
-                    if (mx > 0) {
+                    if (mx > 0 && cardsOwned) {
                         let realisticX = mx * (1 + velocity);
                         let realisticY = my;
                         if (!down) {
@@ -155,7 +153,7 @@ export default function BoosterPack(key, action) {
     }
 
 
-    return (<div className="booster_pack_container">
+    return !cardsOwned ? (<div className="booster_pack_container"></div>) : (<div className="booster_pack_container">
         <div className='open_text'>{text}</div>
         <div className='booster_pack'>
             <div className='booster_pack_top'>
@@ -218,6 +216,7 @@ export default function BoosterPack(key, action) {
                 {cardValue5}
             </animated.div>
         </div>
+        {!opened && cardsOwned && <button className='open_button' onClick={()=>{onOpenBoosterPack()}}>Open Pack</button>}
     </div>
     );
 }
