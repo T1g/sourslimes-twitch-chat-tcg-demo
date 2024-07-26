@@ -1,26 +1,52 @@
 import { useEffect } from 'react';
 
-const bearerPrefix = 'Bearer ';
-const queryURL = 'https://pma02bw842.execute-api.us-east-2.amazonaws.com/TTCT-API/Query';
+// export function listenForChannelPoints(){
 
-export function getUserCardList(){
-  window.Twitch.ext.onAuthorized(async (auth) => {
-    if (!window.Twitch.ext.viewer.isLinked) return;
-    console.log(auth);
-    const queryResponse = await fetch(queryURL, {
-        type: 'GET',
-        url: queryURL,
-        contentType: 'application/json', 
-        headers: {
-          Authorization: bearerPrefix + auth.token,
-        }
-      });
-    const queryBody = await queryResponse.json();
-    console.log("Query Body:");
-    console.log(queryBody);
+//   const bearerPrefix = 'Bearer ';
 
-    })
-}
+
+//   window.Twitch.ext.onAuthorized(async (auth)=>{
+//     if (!window.Twitch.ext.viewer.isLinked) return; 
+//     const socket = new WebSocket("wss://eventsub.wss.twitch.tv/ws")
+
+//     // Connection opened
+//     socket.addEventListener("open", event => {
+//       socket.send("Connection established")
+//     });
+    
+//     // Listen for messages
+//     socket.addEventListener("message", event => {
+//       console.log("Message from server ", event.data)
+//       const messageData = JSON.parse(event.data);
+//       var sessionId = messageData.payload.session.id;
+//       console.log(sessionId);
+//     });
+
+//     const queryURL = 'https://api.twitch.tv/helix/eventsub/subscriptions';
+
+//     const queryResponse = await fetch(queryURL, {
+//       type: 'channel.channel_points_custom_reward_redemption.add',
+//       method: 'POST',
+//       url: queryURL,
+//       contentType: 'application/json',
+//       headers: {
+//           Authorization: bearerPrefix + auth.token,
+//           clientId: auth.clientId,
+//       },
+//       body: {
+//         sessionId: sessionId
+//       }
+//     });
+//     const queryBody = await queryResponse.json();
+//     console.log("GET Query Body:");
+//     console.log(queryBody);
+
+  
+//   });
+
+// }
+
+
 
 export function useTwitchScript() {
   useEffect(() => {
