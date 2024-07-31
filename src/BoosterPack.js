@@ -5,8 +5,13 @@ import { useEffect, useState } from 'react';
 
 export default function BoosterPack(key, action) {
     const [text, setText] = useState("Tear to Open the Booster Pack");
+    const sourSlimesId = '160199912';
+    const t1gglesId = '134757571';
     const [opened, setOpened] = useState(false);
-    const [cardsOwned, setCardsOwned] = useState();
+    const [unopenedPacks, setUnopenedPacks] = useState(0);
+    const [t1gglesPacks, setT1gglesPacks] = useState(0);
+    const [sourSlimesPacks, setSourSlimesPacks] = useState(0);
+    const [genericPacks, setGenericPacks] = useState(0);
     const boosterPos = useSpring({ from: { x: 0, y: 0 }, to: { x: -500, y: 0 }, delay: 1000, pause: !opened });
     const cardPos1 = useSpring({ from: { x: -500, y: -288, opacity: 0 }, to: { x: -320, y: -288, opacity: 1 }, delay: 2000, pause: !opened });
     const cardPos2 = useSpring({ from: { x: -500, y: -576, opacity: 0 }, to: { x: -140, y: -576, opacity: 1 }, delay: 2000, pause: !opened });
@@ -22,7 +27,22 @@ export default function BoosterPack(key, action) {
     const [cardValue4, setCardValue4] = useState();
     const [cardValue5, setCardValue5] = useState();
 
-    function getUserCardList() {
+    function setPackStates(auth, queryBody){
+        if(auth.channelId === sourSlimesId){
+            setUnopenedPacks(queryBody.sourslimes_packs);
+        }
+        else if(auth.channelId === t1gglesId){
+            setUnopenedPacks(queryBody.t1ggles_packs);
+        }
+        else{
+            setUnopenedPacks(queryBody.generic_packs);
+        }
+        setSourSlimesPacks(queryBody.sourslimes_packs);
+        setT1gglesPacks(queryBody.t1ggles_packs);
+        setGenericPacks(queryBody.generic_packs);
+    }
+
+    function getUnopenedPacks() {
         window.Twitch.ext.onAuthorized(async (auth) => {
             if (!window.Twitch.ext.viewer.isLinked) return;
             console.log(auth);
@@ -38,15 +58,15 @@ export default function BoosterPack(key, action) {
             const queryBody = await queryResponse.json();
             console.log("GET Query Body:");
             console.log(queryBody);
-            setCardsOwned(queryBody);
+        
+            setPackStates(auth, queryBody);
         })
     }
 
-    function saveUserCardList(newList){
-        window.Twitch.ext.onAuthorized(async (auth) => {
-            if (!window.Twitch.ext.viewer.isLinked) return;
-            console.log(auth);
-            const queryResponse = await fetch(queryURL, {
+    function getSaveNewCardsOptions(auth, newCards){
+        let options = {};
+        if(auth.channelId === sourSlimesId){
+            options = {
                 type: 'PUT',
                 method: 'PUT',
                 url: queryURL,
@@ -54,19 +74,69 @@ export default function BoosterPack(key, action) {
                 headers: {
                     Authorization: bearerPrefix + auth.token,
                 },
-                body:JSON.stringify(newList),
-            });
+                body:JSON.stringify({
+                    cards_pulled: newCards,
+                    t1ggles_packs: t1gglesPacks,
+                    sourslimes_packs: (sourSlimesPacks - 1),
+                    generic_packs: genericPacks
+                }),
+            }
+
+        }
+        else if(auth.channelId === t1gglesId){
+            options = {
+                type: 'PUT',
+                method: 'PUT',
+                url: queryURL,
+                contentType: 'application/json',
+                headers: {
+                    Authorization: bearerPrefix + auth.token,
+                },
+                body:JSON.stringify({
+                    cards_pulled: newCards,
+                    t1ggles_packs: (t1gglesPacks - 1),
+                    sourslimes_packs: sourSlimesPacks,
+                    generic_packs: genericPacks
+                }),
+            }
+        }
+        else{
+            options = {
+                type: 'PUT',
+                method: 'PUT',
+                url: queryURL,
+                contentType: 'application/json',
+                headers: {
+                    Authorization: bearerPrefix + auth.token,
+                },
+                body:JSON.stringify({
+                    cards_pulled: newCards,
+                    t1ggles_packs: t1gglesPacks,
+                    sourslimes_packs: sourSlimesPacks,
+                    generic_packs: (genericPacks - 1)
+                }),
+            }
+        }
+
+        return options;
+    }
+
+    function saveNewCards(newCards){
+        window.Twitch.ext.onAuthorized(async (auth) => {
+            if (!window.Twitch.ext.viewer.isLinked) return;
+
+            const queryOptions = getSaveNewCardsOptions(auth, newCards);
+            const queryResponse = await fetch(queryURL, queryOptions);
             const queryBody = await queryResponse.json();
             console.log("PUT Query Body:");
             console.log(queryBody);
-            setCardsOwned(queryBody);
+            setPackStates(auth, queryBody);
         })
         
     }
 
     useEffect(() => {
-
-        getUserCardList();
+        getUnopenedPacks();
     }, []);
 
 
@@ -85,32 +155,15 @@ export default function BoosterPack(key, action) {
         let card4 = getRandomInt(50);
         let card5 = getRandomInt(50);
 
-
         setCardValue1(card1);
         setCardValue2(card2);
         setCardValue3(card3);
         setCardValue4(card4);
         setCardValue5(card5);
 
-        console.log("Cards Owned Before Pull: ");
-        console.log(cardsOwned);
-
         console.log("cards pulled: " + card1 + ", " + card2 + ", " + card3 + ", " + card4 + ", " + card5);
 
-        let newCardsOwned = cardsOwned;
-
-        newCardsOwned[card1] = newCardsOwned[card1] + 1;
-        newCardsOwned[card2] = newCardsOwned[card2] + 1;
-        newCardsOwned[card3] = newCardsOwned[card3] + 1;
-        newCardsOwned[card4] = newCardsOwned[card4] + 1;
-        newCardsOwned[card5] = newCardsOwned[card5] + 1;
-
-
-        console.log("Cards Owned After Pull");
-        console.log(newCardsOwned);
-
-        // setCardsOwned(newCardsOwned);
-        saveUserCardList(newCardsOwned);
+        saveNewCards([card1, card2, card3, card4, card5]);
 
     };
 
@@ -121,7 +174,7 @@ export default function BoosterPack(key, action) {
         const bindSwipe = useGesture(
             {
                 onDrag: ({ down, movement: [mx, my], velocity }) => {
-                    if (mx > 0 && cardsOwned) {
+                    if (mx > 0 && unopenedPacks > 0) {
                         let realisticX = mx * (1 + velocity);
                         let realisticY = my;
                         if (!down) {
@@ -153,8 +206,8 @@ export default function BoosterPack(key, action) {
     }
 
 
-    return !cardsOwned ? (<div className="booster_pack_container"></div>) : (<div className="booster_pack_container">
-        <div className='open_text'>{text}</div>
+    return (unopenedPacks <= 0) ? (<div className="booster_pack_container"></div>) : (<div className="booster_pack_container">
+        <div className='open_text'>{text + " (" + unopenedPacks + " packs left)"}</div>
         <div className='booster_pack'>
             <div className='booster_pack_top'>
                 <TearOpenBoosterPack action={action}>
@@ -216,7 +269,7 @@ export default function BoosterPack(key, action) {
                 {cardValue5}
             </animated.div>
         </div>
-        {!opened && cardsOwned && <button className='open_button' onClick={()=>{onOpenBoosterPack()}}>Open Pack</button>}
+        {!opened && unopenedPacks > 0 && <button className='open_button' onClick={()=>{onOpenBoosterPack()}}>Open Pack</button>}
     </div>
     );
 }
