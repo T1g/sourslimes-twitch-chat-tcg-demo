@@ -12,26 +12,40 @@ export default function BoosterPack(key, action) {
     const [t1gglesPacks, setT1gglesPacks] = useState(0);
     const [sourSlimesPacks, setSourSlimesPacks] = useState(0);
     const [genericPacks, setGenericPacks] = useState(0);
-    const boosterPos = useSpring({ from: { x: 0, y: 0 }, to: { x: -500, y: 0 }, delay: 1000, pause: !opened });
-    const cardPos1 = useSpring({ from: { x: -500, y: -288, opacity: 0 }, to: { x: -320, y: -288, opacity: 1 }, delay: 2000, pause: !opened });
-    const cardPos2 = useSpring({ from: { x: -500, y: -576, opacity: 0 }, to: { x: -140, y: -576, opacity: 1 }, delay: 2000, pause: !opened });
-    const cardPos3 = useSpring({ from: { x: -500, y: -864, opacity: 0 }, to: { x: 40, y: -864, opacity: 1 }, delay: 2000, pause: !opened });
-    const cardPos4 = useSpring({ from: { x: -500, y: -1152, opacity: 0 }, to: { x: 220, y: -1152, opacity: 1 }, delay: 2000, pause: !opened });
-    const cardPos5 = useSpring({ from: { x: -500, y: -1440, opacity: 0 }, to: { x: 400, y: -1440, opacity: 1 }, delay: 2000, pause: !opened });
-    const bearerPrefix = 'Bearer ';
-    const queryURL = 'https://pma02bw842.execute-api.us-east-2.amazonaws.com/TTCT-API/Query';
-
     const [cardValue1, setCardValue1] = useState();
     const [cardValue2, setCardValue2] = useState();
     const [cardValue3, setCardValue3] = useState();
     const [cardValue4, setCardValue4] = useState();
     const [cardValue5, setCardValue5] = useState();
-
     const [showResetButton, setShowResetButton] = useState(false);
+    const [resetClicked, setResetClicked] = useState(false);
+
+    const boosterPos = useSpring({ from: { x: 0, y: 0 }, to: { x: -500, y: 0 }, delay: 1000, pause: !opened, reverse: resetClicked , onRest: ()=>{onPackMoved()}});
+    const cardPos1 = useSpring({ from: { x: -500, y: -288, opacity: 0 }, to: { x: -320, y: -288, opacity: 1 }, delay: resetClicked ? 0 : 2000, pause: !opened, reverse: resetClicked});
+    const cardPos2 = useSpring({ from: { x: -500, y: -576, opacity: 0 }, to: { x: -140, y: -576, opacity: 1 }, delay: resetClicked ? 0 : 2000, pause: !opened, reverse: resetClicked });
+    const cardPos3 = useSpring({ from: { x: -500, y: -864, opacity: 0 }, to: { x: 40, y: -864, opacity: 1 }, delay: resetClicked ? 0 : 2000, pause: !opened, reverse: resetClicked });
+    const cardPos4 = useSpring({ from: { x: -500, y: -1152, opacity: 0 }, to: { x: 220, y: -1152, opacity: 1 }, delay: resetClicked ? 0 : 2000, pause: !opened, reverse: resetClicked });
+    const cardPos5 = useSpring({ from: { x: -500, y: -1440, opacity: 0 }, to: { x: 400, y: -1440, opacity: 1 }, delay: resetClicked ? 0 : 2000, pause: !opened, reverse: resetClicked, onRest: ()=>{onCardsMoved()} });
+    const bearerPrefix = 'Bearer ';
+    const queryURL = 'https://pma02bw842.execute-api.us-east-2.amazonaws.com/TTCT-API/Query';
+
+
+
+    function onCardsMoved(){
+        if(!resetClicked){
+            setShowResetButton(true);
+        }
+    }
+
+    function onPackMoved(){
+        if(resetClicked){
+            setOpened(false);
+            setResetClicked(false);
+        }
+    }
 
     function onResetButtonClicked(){
-        
-
+        setResetClicked(true);
         setShowResetButton(false);
     }
 
@@ -48,8 +62,6 @@ export default function BoosterPack(key, action) {
         setSourSlimesPacks(queryBody.sourslimes_packs);
         setT1gglesPacks(queryBody.t1ggles_packs);
         setGenericPacks(queryBody.generic_packs);
-
-        setShowResetButton(true);
     }
 
     function getUnopenedPacks() {
@@ -175,7 +187,6 @@ export default function BoosterPack(key, action) {
 
         saveNewCards([card1, card2, card3, card4, card5], packsOpened);
         
-        // setShowResetButton(true);
     };
 
 
@@ -217,7 +228,7 @@ export default function BoosterPack(key, action) {
     }
 
 
-    return (unopenedPacks <= 0) ? (<div className="booster_pack_container"></div>) : (<div className="booster_pack_container">
+    return (unopenedPacks <= 0) ? (<div className="booster_pack_container">LOADING</div>) : (<div className="booster_pack_container">
         <div className='open_text'>{text + " (" + unopenedPacks + " packs left)"}</div>
         <div className='booster_pack'>
             <div className='booster_pack_top'>
@@ -281,7 +292,7 @@ export default function BoosterPack(key, action) {
             </animated.div>
         </div>
         {!opened && unopenedPacks > 0 && <button className='open_button' onClick={()=>{onOpenBoosterPack(1)}}>Open Pack</button>}
-        {showResetButton && <button className='open_button' onClick={()=>{onResetButtonClicked()}}>Next Pack</button>}
+        {showResetButton && opened && <button className='open_button' onClick={()=>{onResetButtonClicked()}}>Next Pack</button>}
     </div>
     );
 }
