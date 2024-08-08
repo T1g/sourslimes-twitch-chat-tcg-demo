@@ -21,6 +21,11 @@
     height: 288px;
     background-color: green;
 }
+.card_transparent{
+  width: 150px;
+  height: 288px;
+  background-color: transparent;
+}
 .open_text{
     height: 80px;
     width: 700px;

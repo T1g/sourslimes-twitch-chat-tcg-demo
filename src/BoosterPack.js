@@ -20,7 +20,7 @@ export default function BoosterPack(key, action) {
     const [showResetButton, setShowResetButton] = useState(false);
     const [resetClicked, setResetClicked] = useState(false);
 
-    const boosterPos = useSpring({ from: { x: 0, y: 0 }, to: { x: -500, y: 0 }, delay: 1000, pause: !opened, reverse: resetClicked , onRest: ()=>{onPackMoved()}});
+    const boosterPos = useSpring({ from: { x: 0, y: 0 }, to: { x: -500, y: 0 }, delay: resetClicked ? 0 : 1000, pause: !opened, reverse: resetClicked , onRest: ()=>{onPackMoved()}});
     const cardPos1 = useSpring({ from: { x: -500, y: -288, opacity: 0 }, to: { x: -320, y: -288, opacity: 1 }, delay: resetClicked ? 0 : 2000, pause: !opened, reverse: resetClicked});
     const cardPos2 = useSpring({ from: { x: -500, y: -576, opacity: 0 }, to: { x: -140, y: -576, opacity: 1 }, delay: resetClicked ? 0 : 2000, pause: !opened, reverse: resetClicked });
     const cardPos3 = useSpring({ from: { x: -500, y: -864, opacity: 0 }, to: { x: 40, y: -864, opacity: 1 }, delay: resetClicked ? 0 : 2000, pause: !opened, reverse: resetClicked });
@@ -238,6 +238,7 @@ export default function BoosterPack(key, action) {
                     </div>
                 </TearOpenBoosterPack>
             </div>
+            {!resetClicked ?  
             <animated.div {...boosterPos} className='booster_pack_bottom' style={{
                 y: boosterPos.y,
                 x: boosterPos.x,
@@ -245,6 +246,15 @@ export default function BoosterPack(key, action) {
                 userSelect: 'none'
             }}>
             </animated.div>
+             : 
+             <animated.div {...boosterPos} className='card_transparent' style={{
+                y: boosterPos.y,
+                x: boosterPos.x,
+                position: 'relative',
+                userSelect: 'none'
+            }}>
+            </animated.div>
+             }
             <animated.div {...cardPos1} className='card' style={{
                 y: cardPos1.y,
                 x: cardPos1.x,
