@@ -1,4 +1,4 @@
-export default function Home(){
+export default function About(){
     return <div>
         <div>You can get more Booster Packs by spending channel points!</div>
         <div>NOTE: If you had no Booster Packs when you opened the redemption page,</div>

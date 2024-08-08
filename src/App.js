@@ -6,7 +6,7 @@ import {
   Route,
 } from "react-router-dom";
 import BoosterPack from './BoosterPack';
-import Home from './Home';
+import About from './About';
 import CardListView from './CardListView';
 
 export default function App() {
@@ -16,7 +16,7 @@ export default function App() {
         <Router>
           <header style={{ paddingBottom: '20px' }}>
             <Link to='/' className='pagelinks' onClick={() => { }}>
-              <button>Home</button>
+              <button>About</button>
             </Link>            
             <Link to='/boosterpack' className='pagelinks' onClick={() => { }}>
               <button>Open Booster Pack</button>
@@ -26,7 +26,7 @@ export default function App() {
             </Link>
           </header>
           <Routes>
-            <Route path="/" element={<Home />} />
+            <Route path="/" element={<About />} />
             <Route path="/boosterpack" element={<BoosterPack />} />
             <Route path="/collection" element={<CardListView />} />
           </Routes>
