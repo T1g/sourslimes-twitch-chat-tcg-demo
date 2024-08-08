@@ -27,6 +27,14 @@ export default function BoosterPack(key, action) {
     const [cardValue4, setCardValue4] = useState();
     const [cardValue5, setCardValue5] = useState();
 
+    const [showResetButton, setShowResetButton] = useState(false);
+
+    function onResetButtonClicked(){
+        
+
+        setShowResetButton(false);
+    }
+
     function setPackStates(auth, queryBody){
         if(auth.channelId === sourSlimesId){
             setUnopenedPacks(queryBody.sourslimes_packs);
@@ -40,6 +48,8 @@ export default function BoosterPack(key, action) {
         setSourSlimesPacks(queryBody.sourslimes_packs);
         setT1gglesPacks(queryBody.t1ggles_packs);
         setGenericPacks(queryBody.generic_packs);
+
+        setShowResetButton(true);
     }
 
     function getUnopenedPacks() {
@@ -63,7 +73,7 @@ export default function BoosterPack(key, action) {
         })
     }
 
-    function getSaveNewCardsOptions(auth, newCards){
+    function getSaveNewCardsOptions(auth, newCards, packsOpened){
         let options = {};
         if(auth.channelId === sourSlimesId){
             options = {
@@ -76,9 +86,9 @@ export default function BoosterPack(key, action) {
                 },
                 body:JSON.stringify({
                     cards_pulled: newCards,
-                    t1ggles_packs: t1gglesPacks,
-                    sourslimes_packs: (sourSlimesPacks - 1),
-                    generic_packs: genericPacks
+                    t1ggles_packs: 0,
+                    sourslimes_packs: packsOpened,
+                    generic_packs: 0
                 }),
             }
 
@@ -94,9 +104,9 @@ export default function BoosterPack(key, action) {
                 },
                 body:JSON.stringify({
                     cards_pulled: newCards,
-                    t1ggles_packs: (t1gglesPacks - 1),
-                    sourslimes_packs: sourSlimesPacks,
-                    generic_packs: genericPacks
+                    t1ggles_packs:  packsOpened,
+                    sourslimes_packs: 0,
+                    generic_packs: 0
                 }),
             }
         }
@@ -111,9 +121,9 @@ export default function BoosterPack(key, action) {
                 },
                 body:JSON.stringify({
                     cards_pulled: newCards,
-                    t1ggles_packs: t1gglesPacks,
-                    sourslimes_packs: sourSlimesPacks,
-                    generic_packs: (genericPacks - 1)
+                    t1ggles_packs: 0,
+                    sourslimes_packs: 0,
+                    generic_packs: packsOpened
                 }),
             }
         }
@@ -121,11 +131,11 @@ export default function BoosterPack(key, action) {
         return options;
     }
 
-    function saveNewCards(newCards){
+    function saveNewCards(newCards, packsOpened){
         window.Twitch.ext.onAuthorized(async (auth) => {
             if (!window.Twitch.ext.viewer.isLinked) return;
 
-            const queryOptions = getSaveNewCardsOptions(auth, newCards);
+            const queryOptions = getSaveNewCardsOptions(auth, newCards, packsOpened);
             const queryResponse = await fetch(queryURL, queryOptions);
             const queryBody = await queryResponse.json();
             console.log("PUT Query Body:");
@@ -144,7 +154,7 @@ export default function BoosterPack(key, action) {
         return Math.floor(Math.random() * max);
     }
 
-    const onOpenBoosterPack = () => {
+    const onOpenBoosterPack = (packsOpened) => {
         console.log("OPENED PACK");
         setText("You got Cards!");
         setOpened(true);
@@ -163,8 +173,9 @@ export default function BoosterPack(key, action) {
 
         console.log("cards pulled: " + card1 + ", " + card2 + ", " + card3 + ", " + card4 + ", " + card5);
 
-        saveNewCards([card1, card2, card3, card4, card5]);
-
+        saveNewCards([card1, card2, card3, card4, card5], packsOpened);
+        
+        // setShowResetButton(true);
     };
 
 
@@ -190,7 +201,7 @@ export default function BoosterPack(key, action) {
                     }
                 },
                 onDragEnd: () => {
-                    if (tearX > 150) onOpenBoosterPack();
+                    if (tearX > 150) onOpenBoosterPack(1);
                 },
             }
         );
@@ -269,7 +280,8 @@ export default function BoosterPack(key, action) {
                 {cardValue5}
             </animated.div>
         </div>
-        {!opened && unopenedPacks > 0 && <button className='open_button' onClick={()=>{onOpenBoosterPack()}}>Open Pack</button>}
+        {!opened && unopenedPacks > 0 && <button className='open_button' onClick={()=>{onOpenBoosterPack(1)}}>Open Pack</button>}
+        {showResetButton && <button className='open_button' onClick={()=>{onResetButtonClicked()}}>Next Pack</button>}
     </div>
     );
 }

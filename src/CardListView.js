@@ -23,7 +23,7 @@ export default function CardListView(key, action) {
             const queryBody = await queryResponse.json();
             console.log("GET Query Body:");
             console.log(queryBody);
-            setCardsOwned(queryBody);
+            setCardsOwned(queryBody.cards_owned);
         })
     }
 

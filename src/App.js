@@ -17,7 +17,8 @@ export default function App() {
           <header style={{ paddingBottom: '20px' }}>
             <Link to='/' className='pagelinks' onClick={() => { }}>
               <button>Home</button>
-            </Link>            <Link to='/boosterpack' className='pagelinks' onClick={() => { }}>
+            </Link>            
+            <Link to='/boosterpack' className='pagelinks' onClick={() => { }}>
               <button>Open Booster Pack</button>
             </Link>
             <Link to='/collection' className='pagelinks' onClick={() => { }}>

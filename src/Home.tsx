@@ -1,7 +1,8 @@
 export default function Home(){
     return <div>
         <div>You can get more Booster Packs by spending channel points!</div>
-        <div>NOTE: Do NOT redeem the channel points while you are on the Booster Pack</div>
-        <div>opening screen. Navigate away to one of the other tabs first</div>
+        <div>NOTE: If you had no Booster Packs when you opened the redemption page,</div>
+        <div>or you pull your last pack, you need to switch tabs in the app for it to</div>
+        <div>detect that you have new packs to open</div>
         </div>
 }
