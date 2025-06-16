@@ -8,20 +8,14 @@
     display: flex;
 }
 
-.card {
+.view_card {
     width: 150px;
-    height: 288px;
-    background-color: blue;
+    height: 210px;
+    /* background-color: blue; */
     margin-left: 15px;
     margin-right: 15px;
 }
-.card2 {
-    width: 150px;
-    height: 288px;
-    background-color: red;
-    margin-left: 15px;
-    margin-right: 15px;
-}
+
 .page_left_button {
     height: 50px;
     width: 100px;

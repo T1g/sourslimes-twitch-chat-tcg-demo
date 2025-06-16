@@ -5,7 +5,7 @@ import {
   Link,
   Route,
 } from "react-router-dom";
-import BoosterPack from './BoosterPack';
+import BoosterPackOpener from './BoosterPackOpener';
 import About from './About';
 import CardListView from './CardListView';
 
@@ -27,7 +27,7 @@ export default function App() {
           </header>
           <Routes>
             <Route path="/" element={<About />} />
-            <Route path="/boosterpack" element={<BoosterPack />} />
+            <Route path="/boosterpack" element={<BoosterPackOpener />} />
             <Route path="/collection" element={<CardListView />} />
           </Routes>
         </Router>

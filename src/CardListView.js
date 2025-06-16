@@ -1,5 +1,6 @@
 import './CardListView.css'
 import { useCallback, useEffect, useState } from 'react';
+import { AllCards } from './packs/AllCards';
 
 export default function CardListView(key, action) {
     const [cardsOwned, setCardsOwned] = useState();
@@ -31,30 +32,59 @@ export default function CardListView(key, action) {
         getUserCardList();
     }, []);
 
+    function getCardArtURL(cardNumber){
+        return AllCards.cards.get(cardNumber);
+    }
+
     const ListView = useCallback(() => {
         if (!cardsOwned) {
             return <div className='card_list_view'>LOADING</div>
         }
         else {
             return <div className='card_list_view'>
-                <div className='card'>
-                    <div className='card_number'>{"Card #: " + (((pageNumber - 1) * 5) + 1)}</div>
+                <div className='view_card' style={{
+                    backgroundImage: cardsOwned[(((pageNumber - 1) * 5))] === 0 ? 
+                    "linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("+getCardArtURL(((pageNumber - 1) * 5))+")"
+                    : "url("+getCardArtURL(((pageNumber - 1) * 5))+")", 
+                    backgroundSize: "100% 100%"
+                }}>
+                    {/* <div className='card_number'>{"Card #: " + (((pageNumber - 1) * 5) + 1)}</div> */}
                     <div className='card_owned_number'>{"(" + cardsOwned[((pageNumber - 1) * 5)] + ")"}</div>
                 </div>
-                <div className='card2'>
-                    <div className='card_number'>{"Card #: " + (((pageNumber - 1) * 5) + 2)}</div>
+                <div className='view_card' style={{
+                    backgroundImage: cardsOwned[(((pageNumber - 1) * 5) + 1)] === 0 ? 
+                    "linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("+getCardArtURL(((pageNumber - 1) * 5) + 1)+")"
+                    : "url("+getCardArtURL(((pageNumber - 1) * 5) + 1)+")", 
+                    backgroundSize: "100% 100%"
+                }}>
+                    {/* <div className='card_number'>{"Card #: " + (((pageNumber - 1) * 5) + 2)}</div> */}
                     <div className='card_owned_number'>{"(" + cardsOwned[(((pageNumber - 1) * 5) + 1)] + ")"}</div>
                 </div>
-                <div className='card'>
-                    <div className='card_number'>{"Card #: " + (((pageNumber - 1) * 5) + 3)}</div>
+                <div className='view_card' style={{
+                    backgroundImage: cardsOwned[(((pageNumber - 1) * 5) + 2)] === 0 ? 
+                    "linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("+getCardArtURL(((pageNumber - 1) * 5) + 2)+")"
+                    : "url("+getCardArtURL(((pageNumber - 1) * 5) + 2)+")", 
+                    backgroundSize: "100% 100%"
+                }}>
+                    {/* <div className='card_number'>{"Card #: " + (((pageNumber - 1) * 5) + 3)}</div> */}
                     <div className='card_owned_number'>{"(" + cardsOwned[(((pageNumber - 1) * 5) + 2)] + ")"}</div>
                 </div>
-                <div className='card2'>
-                    <div className='card_number'>{"Card #: " + (((pageNumber - 1) * 5) + 4)}</div>
+                <div className='view_card' style={{
+                    backgroundImage: cardsOwned[(((pageNumber - 1) * 5) + 3)] === 0 ? 
+                    "linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("+getCardArtURL(((pageNumber - 1) * 5) + 3)+")"
+                    : "url("+getCardArtURL(((pageNumber - 1) * 5) + 3)+")", 
+                    backgroundSize: "100% 100%"
+                }}>
+                    {/* <div className='card_number'>{"Card #: " + (((pageNumber - 1) * 5) + 4)}</div> */}
                     <div className='card_owned_number'>{"(" + cardsOwned[(((pageNumber - 1) * 5) + 3)] + ")"}</div>
                 </div>
-                <div className='card'>
-                    <div className='card_number'>{"Card #: " + (((pageNumber - 1) * 5) + 5)}</div>
+                <div className='view_card' style={{
+                    backgroundImage: cardsOwned[(((pageNumber - 1) * 5) + 4)] === 0 ? 
+                    "linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("+getCardArtURL(((pageNumber - 1) * 5) + 4)+")"
+                    : "url("+getCardArtURL(((pageNumber - 1) * 5) + 4)+")", 
+                    backgroundSize: "100% 100%"
+                }}>
+                    {/* <div className='card_number'>{"Card #: " + (((pageNumber - 1) * 5) + 5)}</div> */}
                     <div className='card_owned_number'>{"(" + cardsOwned[(((pageNumber - 1) * 5) + 4)] + ")"}</div>
                 </div>
             </div>
@@ -70,12 +100,12 @@ export default function CardListView(key, action) {
                 setPageNumber(pageNumber - 1);
             }
         }}>{"<=="}</button>}
-        {pageNumber < 10 && <button className='page_right_button' onClick={() => {
-            if (pageNumber < 10) {
+        {pageNumber < 12 && <button className='page_right_button' onClick={() => {
+            if (pageNumber < 12) {
                 setPageNumber(pageNumber + 1);
             }
         }}>{"==>"}</button>}
-        <div className='page_number'>{pageNumber + "/10"}</div>
+        <div className='page_number'>{pageNumber + "/12"}</div>
     </div>
     );
 }
