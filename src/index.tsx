@@ -7,9 +7,14 @@ import reportWebVitals from './reportWebVitals';
 const root = ReactDOM.createRoot(
   document.getElementById('root') as HTMLElement
 );
+
+const urlParams = new URLSearchParams(window.location.search);
+const anchor = urlParams.get('platform');
+const isWeb = (anchor === 'web'); //true if being viewed in browser, false if in mobile
+
 root.render(
   <React.StrictMode>
-    <App />
+    <App isWeb={isWeb}/>
   </React.StrictMode>
 );
 

@@ -1,6 +1,6 @@
 import './CardListView.css'
 import { useCallback, useEffect, useState } from 'react';
-import { AllCards } from './packs/AllCards';
+import { AllCards } from '../packs/AllCards';
 
 export default function CardListView(key, action) {
     const [cardsOwned, setCardsOwned] = useState();

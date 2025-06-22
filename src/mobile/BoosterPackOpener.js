@@ -2,8 +2,8 @@ import { useDrag, useGesture } from 'react-use-gesture';
 import { useSpring, useTransition, useChain, animated, to } from 'react-spring';
 import './BoosterPackOpener.css'
 import { useEffect, useState } from 'react';
-import { SourSlimes } from './packs/SourSlimes';
-import { T1ggles } from './packs/T1ggles';
+import { SourSlimes } from '../packs/SourSlimes';
+import { T1ggles } from '../packs/T1ggles';
 
 export default function BoosterPackOpener(key, action) {
     const [text, setText] = useState("Tear to Open the Booster Pack");
@@ -25,12 +25,24 @@ export default function BoosterPackOpener(key, action) {
 
     const [dataFetched, setDataFetched] = useState(false);
 
-    const boosterPos = useSpring({ from: { x: 0, y: 0 }, to: { x: -500, y: 0 }, delay: resetClicked ? 0 : 1000, pause: !opened, reverse: resetClicked , onRest: ()=>{onPackMoved()}});
-    const cardPos1 = useSpring({ from: { x: -500, y: -210, opacity: 0 }, to: { x: -320, y: -210, opacity: 1 }, delay: resetClicked ? 0 : 2000, pause: !opened, reverse: resetClicked});
-    const cardPos2 = useSpring({ from: { x: -500, y: -420, opacity: 0 }, to: { x: -140, y: -420, opacity: 1 }, delay: resetClicked ? 0 : 2000, pause: !opened, reverse: resetClicked });
-    const cardPos3 = useSpring({ from: { x: -500, y: -630, opacity: 0 }, to: { x: 40, y: -630, opacity: 1 }, delay: resetClicked ? 0 : 2000, pause: !opened, reverse: resetClicked });
-    const cardPos4 = useSpring({ from: { x: -500, y: -840, opacity: 0 }, to: { x: 220, y: -840, opacity: 1 }, delay: resetClicked ? 0 : 2000, pause: !opened, reverse: resetClicked });
-    const cardPos5 = useSpring({ from: { x: -500, y: -1050, opacity: 0 }, to: { x: 400, y: -1050, opacity: 1 }, delay: resetClicked ? 0 : 2000, pause: !opened, reverse: resetClicked, onRest: ()=>{onCardsMoved()} });
+    const boosterPos = useSpring({ from: { x: 0, y: 0 }, to: { x: -200, y: 0 }, delay: resetClicked ? 0 : 1000, pause: !opened, reverse: resetClicked , onRest: ()=>{onPackMoved()}});
+    const cardPos1 = useSpring({ from: { x: -200, y: -210, opacity: 0 }, to: { x: 0, y: -210, opacity: 1 }, delay: resetClicked ? 0 : 2000, pause: !opened, reverse: resetClicked});
+    const cardPos2 = useSpring({ from: { x: -200, y: -420, opacity: 0 }, to: { x: 5, y: -420, opacity: 1 }, delay: resetClicked ? 0 : 2000, pause: !opened, reverse: resetClicked });
+    const cardPos3 = useSpring({ from: { x: -200, y: -630, opacity: 0 }, to: { x: 10, y: -630, opacity: 1 }, delay: resetClicked ? 0 : 2000, pause: !opened, reverse: resetClicked });
+    const cardPos4 = useSpring({ from: { x: -200, y: -840, opacity: 0 }, to: { x: 15, y: -840, opacity: 1 }, delay: resetClicked ? 0 : 2000, pause: !opened, reverse: resetClicked });
+    const cardPos5 = useSpring({ from: { x: -200, y: -1050, opacity: 0 }, to: { x: 20, y: -1050, opacity: 1 }, delay: resetClicked ? 0 : 2000, pause: !opened, reverse: resetClicked, onRest: ()=>{onCardsMoved()} });
+    
+    const [card1Clicked, setCard1Clicked] = useState(false);
+    const [card2Clicked, setCard2Clicked] = useState(false);
+    const [card3Clicked, setCard3Clicked] = useState(false);
+    const [card4Clicked, setCard4Clicked] = useState(false);
+    const [card5Clicked, setCard5Clicked] = useState(false);
+    const cardPos1Click = useSpring({ from: { x: 0, y: -210, opacity: 1 }, to: { x: 500, y: -210, opacity: 0 }, /*delay: resetClicked ? 0 : 2000,*/ pause: !opened, reverse: !card1Clicked});
+    const cardPos2Click = useSpring({ from: { x: 5, y: -420, opacity: 1 }, to: { x: 500, y: -420, opacity: 0 }, /*delay: resetClicked ? 0 : 2000,*/ pause: !opened, reverse: !card2Clicked});
+    const cardPos3Click = useSpring({ from: { x: 10, y: -630, opacity: 1 }, to: { x: 500, y: -630, opacity: 0 }, /*delay: resetClicked ? 0 : 2000,*/ pause: !opened, reverse: !card3Clicked});
+    const cardPos4Click = useSpring({ from: { x: 15, y: -840, opacity: 1 }, to: { x: 500, y: -840, opacity: 0 }, /*delay: resetClicked ? 0 : 2000,*/ pause: !opened, reverse: !card4Clicked});
+    const cardPos5Click = useSpring({ from: { x: 20, y: -1050, opacity: 1 }, to: { x: 500, y: -1050, opacity: 0 }, /*delay: resetClicked ? 0 : 2000,*/ pause: !opened, reverse: !card5Clicked});
+    
     const bearerPrefix = 'Bearer ';
     const queryURL = 'https://pma02bw842.execute-api.us-east-2.amazonaws.com/TTCT-API/Query';
 
@@ -52,6 +64,11 @@ export default function BoosterPackOpener(key, action) {
     function onResetButtonClicked(){
         setResetClicked(true);
         setShowResetButton(false);
+        setCard1Clicked(false);
+        setCard2Clicked(false);
+        setCard3Clicked(false);
+        setCard4Clicked(false);
+        setCard5Clicked(false);
     }
 
     function setPackStates(auth, queryBody){
@@ -73,7 +90,6 @@ export default function BoosterPackOpener(key, action) {
 
     function getUnopenedPacks() {
         window.Twitch.ext.onAuthorized(async (auth) => {
-            // window.Twitch.ext.actions.requestIdShare();
             if (!window.Twitch.ext.viewer.isLinked) return;
             console.log(auth);
             const queryResponse = await fetch(queryURL, {
@@ -289,65 +305,65 @@ export default function BoosterPackOpener(key, action) {
                 userSelect: 'none'
             }}>
             </animated.div>
-             }
+             }{!resetClicked &&
             <animated.div {...cardPos1} className='card' style={{
-                y: cardPos1.y,
-                x: cardPos1.x,
+                y: card1Clicked ? cardPos1Click.y : cardPos1.y,
+                x: card1Clicked ? cardPos1Click.x : cardPos1.x,
                 position: 'relative',
                 userSelect: 'none',
-                opacity: cardPos1.opacity,
+                opacity: card1Clicked ? cardPos1Click.opacity : cardPos1.opacity,
                 backgroundImage: "url("+getCardArtURL(cardValue1)+")", 
                 backgroundSize: "100% 100%"
-            }}>
-                {/* {cardValue1} */}
-            </animated.div>
+            }} onClick={()=>{if(card5Clicked && card4Clicked && card3Clicked && card2Clicked) setCard1Clicked(true)}}>
+                {/* {cardValue1} this is where the NEW logic will go, god willing*/}
+            </animated.div>}{!resetClicked &&
             <animated.div {...cardPos2} className='card' style={{
-                y: cardPos2.y,
-                x: cardPos2.x,
+                y: card2Clicked ? cardPos2Click.y : cardPos2.y,
+                x: card2Clicked ? cardPos2Click.x : cardPos2.x,
                 position: 'relative',
                 userSelect: 'none',
-                opacity: cardPos2.opacity,
+                opacity: card2Clicked ? cardPos2Click.opacity : cardPos2.opacity,
                 backgroundImage: "url("+getCardArtURL(cardValue2)+")", 
                 backgroundSize: "100% 100%"
-            }}>
+            }} onClick={()=>{if(card5Clicked && card4Clicked && card3Clicked) setCard2Clicked(true)}}>
                 {/* {cardValue2} */}
-            </animated.div>
+            </animated.div>}{!resetClicked &&
             <animated.div {...cardPos3} className='card' style={{
-                y: cardPos3.y,
-                x: cardPos3.x,
+                y: card3Clicked ? cardPos3Click.y : cardPos3.y,
+                x: card3Clicked ? cardPos3Click.x : cardPos3.x,
                 position: 'relative',
                 userSelect: 'none',
-                opacity: cardPos3.opacity,
+                opacity: card3Clicked ? cardPos3Click.opacity : cardPos3.opacity,
                 backgroundImage: "url("+getCardArtURL(cardValue3)+")", 
                 backgroundSize: "100% 100%"
-            }}>
+            }} onClick={()=>{if(card5Clicked && card4Clicked) setCard3Clicked(true)}}>
                 {/* {cardValue3} */}
-            </animated.div>
+            </animated.div>}{!resetClicked &&
             <animated.div {...cardPos4} className='card' style={{
-                y: cardPos4.y,
-                x: cardPos4.x,
+                y: card4Clicked ? cardPos4Click.y : cardPos4.y,
+                x: card4Clicked ? cardPos4Click.x : cardPos4.x,
                 position: 'relative',
                 userSelect: 'none',
-                opacity: cardPos4.opacity,
+                opacity: card4Clicked ? cardPos4Click.opacity : cardPos4.opacity,
                 backgroundImage: "url("+getCardArtURL(cardValue4)+")", 
                 backgroundSize: "100% 100%"
-            }}>
+            }} onClick={()=>{if(card5Clicked) setCard4Clicked(true)}}>
                 {/* {cardValue4} */}
-            </animated.div>
+            </animated.div>}{!resetClicked &&
             <animated.div {...cardPos5} className='card' style={{
-                y: cardPos5.y,
-                x: cardPos5.x,
+                y: card5Clicked ? cardPos5Click.y : cardPos5.y,
+                x: card5Clicked ? cardPos5Click.x : cardPos5.x,
                 position: 'relative',
                 userSelect: 'none',
-                opacity: cardPos5.opacity,
+                opacity: card5Clicked ? cardPos5Click.opacity : cardPos5.opacity,
                 backgroundImage: "url("+getCardArtURL(cardValue5)+")", 
                 backgroundSize: "100% 100%"
-            }}>
+            }} onClick={()=>{setCard5Clicked(true)}}>
                 {/* {cardValue5} */}
-            </animated.div>
+            </animated.div>}
         </div>
         {!opened && unopenedPacks > 0 && <button className='open_button' onClick={()=>{onOpenBoosterPack(1)}}>Open Pack</button>}
-        {showResetButton && opened && <button className='open_button' onClick={()=>{onResetButtonClicked()}}>Next Pack</button>}
+        {showResetButton && opened && card1Clicked && card2Clicked && card3Clicked && card4Clicked && card5Clicked && <button className='open_button' onClick={()=>{onResetButtonClicked()}}>Next Pack</button>}
     </div>
     );
 }

@@ -5,14 +5,25 @@ import {
   Link,
   Route,
 } from "react-router-dom";
-import BoosterPackOpener from './BoosterPackOpener';
+import BoosterPackOpener from './video_component/BoosterPackOpener';
+import MobileBoosterPackOpener from './mobile/BoosterPackOpener';
 import About from './About';
-import CardListView from './CardListView';
+import CardListView from './video_component/CardListView';
+import MobileCardListView from './mobile/CardListView';
 
-export default function App() {
+export default function App(props) {
+  
+  window.Twitch.ext.onAuthorized(async (auth) => {
+    if (!window.Twitch.ext.viewer.isLinked){
+      window.Twitch.ext.actions.requestIdShare();
+    }
+  });
+
+  const isWeb = props.isWeb;
+
   return (
     <div className="App">
-      <header className="App-header">
+      <header className="App-header" /*style={isWeb ? {backgroundColor: '#282c34'}:{backgroundColor:'#444444'}}*/>
         <Router>
           <header style={{ paddingBottom: '20px' }}>
             <Link to='/' className='pagelinks' onClick={() => { }}>
@@ -26,9 +37,9 @@ export default function App() {
             </Link>
           </header>
           <Routes>
-            <Route path="/" element={<About />} />
-            <Route path="/boosterpack" element={<BoosterPackOpener />} />
-            <Route path="/collection" element={<CardListView />} />
+            <Route path="/" element={<About/>} />
+            <Route path="/boosterpack" element={isWeb ? <BoosterPackOpener/> : <MobileBoosterPackOpener/>} />
+            <Route path="/collection" element={isWeb ? <CardListView/> : <MobileCardListView/>} />
           </Routes>
         </Router>
       </header>
