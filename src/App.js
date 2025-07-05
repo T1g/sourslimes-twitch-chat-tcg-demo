@@ -10,6 +10,9 @@ import MobileBoosterPackOpener from './mobile/BoosterPackOpener';
 import About from './About';
 import CardListView from './video_component/CardListView';
 import MobileCardListView from './mobile/CardListView';
+import aboutButton from './assets/help_button.png'
+import boosterPackButton from './assets/booster_pack_button.png'
+import collectionButton from './assets/collection_button.png'
 
 export default function App(props) {
   
@@ -23,26 +26,26 @@ export default function App(props) {
 
   return (
     <div className="App">
-      <header className="App-header" /*style={isWeb ? {backgroundColor: '#282c34'}:{backgroundColor:'#444444'}}*/>
         <Router>
-          <header style={{ paddingBottom: '20px' }}>
+      <header className="App-header" /*style={isWeb ? {backgroundColor: '#282c34'}:{backgroundColor:'#444444'}}*/>
             <Link to='/' className='pagelinks' onClick={() => { }}>
-              <button>About</button>
+              <img width={75} src={aboutButton} alt='ABOUT'></img>
             </Link>            
             <Link to='/boosterpack' className='pagelinks' onClick={() => { }}>
-              <button>Open Booster Pack</button>
+              <img width={75} src={boosterPackButton} alt='BOOSTER PACK'></img>
             </Link>
             <Link to='/collection' className='pagelinks' onClick={() => { }}>
-              <button>View Obtained Cards</button>
+              <img width={75} src={collectionButton} alt='COLLECTION'></img>
             </Link>
           </header>
+          <body className='App-body'>
           <Routes>
             <Route path="/" element={<About/>} />
             <Route path="/boosterpack" element={isWeb ? <BoosterPackOpener/> : <MobileBoosterPackOpener/>} />
             <Route path="/collection" element={isWeb ? <CardListView/> : <MobileCardListView/>} />
           </Routes>
+          </body>
         </Router>
-      </header>
     </div>
   );
 }

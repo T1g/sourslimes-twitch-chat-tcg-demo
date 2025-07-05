@@ -1,10 +1,15 @@
 import './CardListView.css'
 import { useCallback, useEffect, useState } from 'react';
 import { AllCards } from '../packs/AllCards';
+import rightArrow from '../assets/right_arrow_button.png'
+import leftArrow from '../assets/left_arrow_button.png'
 
 export default function CardListView(key, action) {
     const [cardsOwned, setCardsOwned] = useState();
     const [pageNumber, setPageNumber] = useState(1);
+    const totalPages = 12;
+    const cardsPerPage = 2;
+
     const bearerPrefix = 'Bearer ';
     const queryURL = 'https://pma02bw842.execute-api.us-east-2.amazonaws.com/TTCT-API/Query';
 
@@ -93,19 +98,24 @@ export default function CardListView(key, action) {
 
     }, [cardsOwned, pageNumber]);
 
+
     return (<div className='card_list_view_container'>
         <ListView></ListView>
-        {pageNumber > 1 && <button className='page_left_button' onClick={() => {
+        <div className='card_list_footer'>
+        <img style={pageNumber > 1 ? {visibility:'visible'}:{visibility:'hidden'}}
+         src={leftArrow} alt='LEFT ARROW' className='mobile_page_left_button' onClick={() => {
             if (pageNumber > 1) {
                 setPageNumber(pageNumber - 1);
             }
-        }}>{"<=="}</button>}
-        {pageNumber < 12 && <button className='page_right_button' onClick={() => {
-            if (pageNumber < 12) {
+        }}></img>
+        <div className='mobile_page_number'>{pageNumber + "/"+totalPages}</div>
+        <img style={pageNumber < totalPages ? {visibility:'visible'}:{visibility:'hidden'}}
+        src={rightArrow} alt='RIGHT ARROW' className='mobile_page_right_button' onClick={() => {
+            if (pageNumber < totalPages) {
                 setPageNumber(pageNumber + 1);
             }
-        }}>{"==>"}</button>}
-        <div className='page_number'>{pageNumber + "/12"}</div>
+        }}></img>
+        </div>
     </div>
     );
 }

@@ -4,6 +4,8 @@ import './BoosterPackOpener.css'
 import { useEffect, useState } from 'react';
 import { SourSlimes } from '../packs/SourSlimes';
 import { T1ggles } from '../packs/T1ggles';
+import openPackButton from '../assets/open_pack_button.png'
+import nextPackButton from '../assets/next_pack_button.png'
 
 export default function BoosterPackOpener(key, action) {
     const [text, setText] = useState("Tear to Open the Booster Pack");
@@ -261,7 +263,10 @@ export default function BoosterPackOpener(key, action) {
 
 
     return (!dataFetched) ? (<div className="booster_pack_container">LOADING</div>) : (<div className="booster_pack_container">
+        <div className='pack_centered'>
         <div className='open_text'>{text + " (" + unopenedPacks + " packs left)"}</div>
+        </div>
+        <div className='pack_centered'>
         <div className='booster_pack'>
             <div className='booster_pack_top'>
                 <TearOpenBoosterPack action={action}>
@@ -346,8 +351,12 @@ export default function BoosterPackOpener(key, action) {
                 {/* {cardValue5} */}
             </animated.div>
         </div>
-        {!opened && unopenedPacks > 0 && <button className='open_button' onClick={()=>{onOpenBoosterPack(1)}}>Open Pack</button>}
-        {showResetButton && opened && <button className='open_button' onClick={()=>{onResetButtonClicked()}}>Next Pack</button>}
+        </div>
+        <div className='pack_centered'>
+
+        {!opened && unopenedPacks > 0 && <img src={openPackButton} alt='OPEN PACK' className='open_button' onClick={()=>{onOpenBoosterPack(1)}}></img>}
+        {showResetButton && opened && <img src={nextPackButton} alt='NEXT PACK' className='open_button' onClick={()=>{onResetButtonClicked()}}></img>}
+        </div>
     </div>
     );
 }

@@ -4,6 +4,8 @@ import './BoosterPackOpener.css'
 import { useEffect, useState } from 'react';
 import { SourSlimes } from '../packs/SourSlimes';
 import { T1ggles } from '../packs/T1ggles';
+import openPackButton from '../assets/open_pack_button.png'
+import nextPackButton from '../assets/next_pack_button.png'
 
 export default function BoosterPackOpener(key, action) {
     const [text, setText] = useState("Tear to Open the Booster Pack");
@@ -266,9 +268,9 @@ export default function BoosterPackOpener(key, action) {
         );
 
         return (
-            <animated.div key={action.id} {...bindSwipe()} className='swiper' style={{ opacity: to(tearX, () => { return opened ? 0 : 1 }), right: to(tearX, (x) => `-${x}px`), left: to(tearX, x => `${x}px`) }}>
-                <animated.div className='backPaper' style={{ width: to(tearX, x => `${x}px`) }}></animated.div>
-                <animated.div className='frontPaper' style={{ left: to(tearX, x => `-${x}px`) }}>
+            <animated.div key={action.id} {...bindSwipe()} className='mobile_swiper' style={{ opacity: to(tearX, () => { return opened ? 0 : 1 }), right: to(tearX, (x) => `-${x}px`), left: to(tearX, x => `${x}px`) }}>
+                <animated.div className='mobile_backPaper' style={{ width: to(tearX, x => `${x}px`) }}></animated.div>
+                <animated.div className='mobile_frontPaper' style={{ left: to(tearX, x => `-${x}px`) }}>
                     {children}
                 </animated.div>
             </animated.div>
@@ -276,10 +278,13 @@ export default function BoosterPackOpener(key, action) {
     }
 
 
-    return (!dataFetched) ? (<div className="booster_pack_container">LOADING</div>) : (<div className="booster_pack_container">
-        <div className='open_text'>{text + " (" + unopenedPacks + " packs left)"}</div>
-        <div className='booster_pack'>
-            <div className='booster_pack_top'>
+    return (!dataFetched) ? (<div className="mobile_booster_pack_container">LOADING</div>) : (<div className="mobile_booster_pack_container">
+        <div className='mobile_pack_centered'>
+        <div className='mobile_open_text'>{text + " (" + unopenedPacks + " packs left)"}</div>
+        </div>
+        <div className='mobile_pack_centered'>
+            <div className='mobile_booster_pack'>
+            <div className='mobile_booster_pack_top'>
                 <TearOpenBoosterPack action={action}>
                     <div>
                         <div>{action.name}</div>
@@ -287,7 +292,7 @@ export default function BoosterPackOpener(key, action) {
                 </TearOpenBoosterPack>
             </div>
             {!resetClicked ?  
-            <animated.div {...boosterPos} className='booster_pack_bottom' style={{
+            <animated.div {...boosterPos} className='mobile_booster_pack_bottom' style={{
                 y: boosterPos.y,
                 x: boosterPos.x,
                 position: 'relative',
@@ -298,7 +303,7 @@ export default function BoosterPackOpener(key, action) {
             }}>
             </animated.div>
              : 
-             <animated.div {...boosterPos} className='card_transparent' style={{
+             <animated.div {...boosterPos} className='mobile_card_transparent' style={{
                 y: boosterPos.y,
                 x: boosterPos.x,
                 position: 'relative',
@@ -306,7 +311,7 @@ export default function BoosterPackOpener(key, action) {
             }}>
             </animated.div>
              }{!resetClicked &&
-            <animated.div {...cardPos1} className='card' style={{
+            <animated.div {...cardPos1} className='mobile_card' style={{
                 y: card1Clicked ? cardPos1Click.y : cardPos1.y,
                 x: card1Clicked ? cardPos1Click.x : cardPos1.x,
                 position: 'relative',
@@ -317,7 +322,7 @@ export default function BoosterPackOpener(key, action) {
             }} onClick={()=>{if(card5Clicked && card4Clicked && card3Clicked && card2Clicked) setCard1Clicked(true)}}>
                 {/* {cardValue1} this is where the NEW logic will go, god willing*/}
             </animated.div>}{!resetClicked &&
-            <animated.div {...cardPos2} className='card' style={{
+            <animated.div {...cardPos2} className='mobile_card' style={{
                 y: card2Clicked ? cardPos2Click.y : cardPos2.y,
                 x: card2Clicked ? cardPos2Click.x : cardPos2.x,
                 position: 'relative',
@@ -328,7 +333,7 @@ export default function BoosterPackOpener(key, action) {
             }} onClick={()=>{if(card5Clicked && card4Clicked && card3Clicked) setCard2Clicked(true)}}>
                 {/* {cardValue2} */}
             </animated.div>}{!resetClicked &&
-            <animated.div {...cardPos3} className='card' style={{
+            <animated.div {...cardPos3} className='mobile_card' style={{
                 y: card3Clicked ? cardPos3Click.y : cardPos3.y,
                 x: card3Clicked ? cardPos3Click.x : cardPos3.x,
                 position: 'relative',
@@ -339,7 +344,7 @@ export default function BoosterPackOpener(key, action) {
             }} onClick={()=>{if(card5Clicked && card4Clicked) setCard3Clicked(true)}}>
                 {/* {cardValue3} */}
             </animated.div>}{!resetClicked &&
-            <animated.div {...cardPos4} className='card' style={{
+            <animated.div {...cardPos4} className='mobile_card' style={{
                 y: card4Clicked ? cardPos4Click.y : cardPos4.y,
                 x: card4Clicked ? cardPos4Click.x : cardPos4.x,
                 position: 'relative',
@@ -350,7 +355,7 @@ export default function BoosterPackOpener(key, action) {
             }} onClick={()=>{if(card5Clicked) setCard4Clicked(true)}}>
                 {/* {cardValue4} */}
             </animated.div>}{!resetClicked &&
-            <animated.div {...cardPos5} className='card' style={{
+            <animated.div {...cardPos5} className='mobile_card' style={{
                 y: card5Clicked ? cardPos5Click.y : cardPos5.y,
                 x: card5Clicked ? cardPos5Click.x : cardPos5.x,
                 position: 'relative',
@@ -362,8 +367,11 @@ export default function BoosterPackOpener(key, action) {
                 {/* {cardValue5} */}
             </animated.div>}
         </div>
-        {!opened && unopenedPacks > 0 && <button className='open_button' onClick={()=>{onOpenBoosterPack(1)}}>Open Pack</button>}
-        {showResetButton && opened && card1Clicked && card2Clicked && card3Clicked && card4Clicked && card5Clicked && <button className='open_button' onClick={()=>{onResetButtonClicked()}}>Next Pack</button>}
+        </div>
+        <div className='mobile_pack_centered'>
+        {!opened && unopenedPacks > 0 && <img src={openPackButton} alt='OPEN PACK' className='mobile_open_button' onClick={()=>{onOpenBoosterPack(1)}}></img>}
+        {showResetButton && opened && card1Clicked && card2Clicked && card3Clicked && card4Clicked && card5Clicked && <img src={nextPackButton} alt='NEXT PACK' className='mobile_open_button' onClick={()=>{onResetButtonClicked()}}></img>}
+        </div>
     </div>
     );
 }

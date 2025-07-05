@@ -1,14 +1,18 @@
-.card_list_view_container {
+.mobile_card_list_view_container {
     width: 100%;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.mobile_card_list_view {
     display: flex;
     justify-content: center;
 }
 
-.card_list_view {
-    display: flex;
-}
-
-.view_card {
+.mobile_view_card {
     width: 150px;
     height: 210px;
     /* background-color: blue; */
@@ -16,37 +20,55 @@
     margin-right: 15px;
 }
 
-.page_left_button {
-    height: 50px;
-    width: 100px;
-    position: absolute;
-    left: 500px;
-    top: 480px;
+.mobile_page_left_button {
+    height: 85px;
+    width: 110px;
+    justify-content: center;
+    flex-direction: column;
+
+    /* position: absolute;
+    left: 600px;
+    top: 480px; */
 }
 
-.page_right_button {
-    height: 50px;
-    width: 100px;
-    top: 480px;
+.mobile_page_right_button {
+    height: 85px;
+    width: 110px;
+    justify-content: center;
+    flex-direction: column;
+
+    /* top: 480px;
     position: absolute;
-    right: 500px;
+    right: 600px; */
 }
 
-.page_number {
+.mobile_page_number {
     height: 50px;
     width: 100px;
-    top: 490px;
-    position: absolute;
+    justify-content: center;
+    flex-direction: column;
+    margin-top: 27px;
+
+    /* position: absolute;
     left: 0;
     right: 0;
+    top: 560px;
     margin-left: auto;
-    margin-right: auto;
+    margin-right: auto; */
 }
 
-.card_number {
+.mobile_card_number {
     margin-top: 10px;
 }
 
-.card_owned_number {
+.mobile_card_owned_number {
     margin-top: 210px;
+}
+
+.mobile_card_list_footer{
+    display: flex;
+    flex-direction: row;
+    min-height: 10vh;
+    justify-content: center;
+    margin-top: 10vh;
 }

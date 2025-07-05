@@ -1,6 +1,8 @@
 import './CardListView.css'
 import { useCallback, useEffect, useState } from 'react';
 import { AllCards } from '../packs/AllCards';
+import rightArrow from '../assets/right_arrow_button.png'
+import leftArrow from '../assets/left_arrow_button.png'
 
 export default function CardListView(key, action) {
     const [cardsOwned, setCardsOwned] = useState();
@@ -41,27 +43,27 @@ export default function CardListView(key, action) {
 
     const ListView = useCallback(() => {
         if (!cardsOwned) {
-            return <div className='card_list_view'>LOADING</div>
+            return <div className='mobile_card_list_view'>LOADING</div>
         }
         else {
-            return <div className='card_list_view'>
-                <div className='view_card' style={{
+            return <div className='mobile_card_list_view'>
+                <div className='mobile_view_card' style={{
                     backgroundImage: cardsOwned[(((pageNumber - 1) * cardsPerPage))] === 0 ? 
                     "linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("+getCardArtURL(((pageNumber - 1) * cardsPerPage))+")"
                     : "url("+getCardArtURL(((pageNumber - 1) * cardsPerPage))+")", 
                     backgroundSize: "100% 100%"
                 }}>
-                    {/* <div className='card_number'>{"Card #: " + (((pageNumber - 1) * cardsPerPage) + 1)}</div> */}
-                    <div className='card_owned_number'>{"(" + cardsOwned[((pageNumber - 1) * cardsPerPage)] + ")"}</div>
+                    {/* <div className='mobile_card_number'>{"Card #: " + (((pageNumber - 1) * cardsPerPage) + 1)}</div> */}
+                    <div className='mobile_card_owned_number'>{"(" + cardsOwned[((pageNumber - 1) * cardsPerPage)] + ")"}</div>
                 </div>
-                <div className='view_card' style={{
+                <div className='mobile_view_card' style={{
                     backgroundImage: cardsOwned[(((pageNumber - 1) * cardsPerPage) + 1)] === 0 ? 
                     "linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("+getCardArtURL(((pageNumber - 1) * cardsPerPage) + 1)+")"
                     : "url("+getCardArtURL(((pageNumber - 1) * cardsPerPage) + 1)+")", 
                     backgroundSize: "100% 100%"
                 }}>
-                    {/* <div className='card_number'>{"Card #: " + (((pageNumber - 1) * cardsPerPage) + 2)}</div> */}
-                    <div className='card_owned_number'>{"(" + cardsOwned[(((pageNumber - 1) * cardsPerPage) + 1)] + ")"}</div>
+                    {/* <div className='mobile_card_number'>{"Card #: " + (((pageNumber - 1) * cardsPerPage) + 2)}</div> */}
+                    <div className='mobile_card_owned_number'>{"(" + cardsOwned[(((pageNumber - 1) * cardsPerPage) + 1)] + ")"}</div>
                 </div>
             </div>
 
@@ -69,19 +71,23 @@ export default function CardListView(key, action) {
 
     }, [cardsOwned, pageNumber]);
 
-    return (<div className='card_list_view_container'>
+    return (<div className='mobile_card_list_view_container'>
         <ListView></ListView>
-        {pageNumber > 1 && <button className='page_left_button' onClick={() => {
+        <div className='mobile_card_list_footer'>
+        <img style={pageNumber > 1 ? {visibility:'visible'}:{visibility:'hidden'}}
+         src={leftArrow} alt='LEFT ARROW' className='mobile_page_left_button' onClick={() => {
             if (pageNumber > 1) {
                 setPageNumber(pageNumber - 1);
             }
-        }}>{"<=="}</button>}
-        {pageNumber < totalPages && <button className='page_right_button' onClick={() => {
+        }}></img>
+        <div className='mobile_page_number'>{pageNumber + "/"+totalPages}</div>
+        <img style={pageNumber < totalPages ? {visibility:'visible'}:{visibility:'hidden'}}
+        src={rightArrow} alt='RIGHT ARROW' className='mobile_page_right_button' onClick={() => {
             if (pageNumber < totalPages) {
                 setPageNumber(pageNumber + 1);
             }
-        }}>{"==>"}</button>}
-        <div className='page_number'>{pageNumber + "/"+totalPages}</div>
+        }}></img>
+        </div>
     </div>
     );
 }
