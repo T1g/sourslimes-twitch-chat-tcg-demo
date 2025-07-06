@@ -86,3 +86,8 @@
     -ms-user-select: none; /* IE 10 and IE 11 */
     user-select: none; /* Standard syntax */
   }
+
+  .new_image_text{
+    width: 150px;
+    padding-top: 150px;
+  }

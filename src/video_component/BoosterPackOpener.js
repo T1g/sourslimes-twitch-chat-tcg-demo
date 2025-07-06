@@ -6,6 +6,7 @@ import { SourSlimes } from '../packs/SourSlimes';
 import { T1ggles } from '../packs/T1ggles';
 import openPackButton from '../assets/open_pack_button.png'
 import nextPackButton from '../assets/next_pack_button.png'
+import newText from '../assets/new_text.png'
 
 export default function BoosterPackOpener(key, action) {
     const [text, setText] = useState("Tear to Open the Booster Pack");
@@ -24,6 +25,8 @@ export default function BoosterPackOpener(key, action) {
     const [cardValue5, setCardValue5] = useState();
     const [showResetButton, setShowResetButton] = useState(false);
     const [resetClicked, setResetClicked] = useState(false);
+    const [refreshClicked, setRefreshClicked] = useState(false);
+    const [cardsOwned, setCardsOwned] = useState();
 
     const [dataFetched, setDataFetched] = useState(false);
 
@@ -35,13 +38,21 @@ export default function BoosterPackOpener(key, action) {
     const cardPos5 = useSpring({ from: { x: -500, y: -1050, opacity: 0 }, to: { x: 400, y: -1050, opacity: 1 }, delay: resetClicked ? 0 : 2000, pause: !opened, reverse: resetClicked, onRest: ()=>{onCardsMoved()} });
     const bearerPrefix = 'Bearer ';
     const queryURL = 'https://pma02bw842.execute-api.us-east-2.amazonaws.com/TTCT-API/Query';
-
-
+    
+    const [card1New, setCard1New] = useState(false);
+    const [card2New, setCard2New] = useState(false);
+    const [card3New, setCard3New] = useState(false);
+    const [card4New, setCard4New] = useState(false);
+    const [card5New, setCard5New] = useState(false);
 
     function onCardsMoved(){
         if(!resetClicked){
             setShowResetButton(true);
         }
+    }
+
+    function NewText(){
+        return <img className='new_image_text' src={newText} alt='NEW'></img>
     }
 
     function onPackMoved(){
@@ -54,6 +65,11 @@ export default function BoosterPackOpener(key, action) {
     function onResetButtonClicked(){
         setResetClicked(true);
         setShowResetButton(false);
+        setCard1New(false);
+        setCard2New(false);
+        setCard3New(false);
+        setCard4New(false);
+        setCard5New(false);
     }
 
     function setPackStates(auth, queryBody){
@@ -70,6 +86,8 @@ export default function BoosterPackOpener(key, action) {
         setT1gglesPacks(queryBody.t1ggles_packs);
         setGenericPacks(queryBody.generic_packs);
         setChannelId(auth.channelId);
+        setCardsOwned(queryBody.cards_owned);
+        setRefreshClicked(false);
         setDataFetched(true);
     }
 
@@ -200,6 +218,22 @@ export default function BoosterPackOpener(key, action) {
         setCardValue4(card4);
         setCardValue5(card5);
 
+        if(cardsOwned[card1] === 0){
+            setCard1New(true);
+        }
+        if(cardsOwned[card2] === 0){
+            setCard2New(true);
+        }
+        if(cardsOwned[card3] === 0){
+            setCard3New(true);
+        }
+        if(cardsOwned[card4] === 0){
+            setCard4New(true);
+        }
+        if(cardsOwned[card5] === 0){
+            setCard5New(true);
+        }
+        
         console.log("cards pulled: " + card1 + ", " + card2 + ", " + card3 + ", " + card4 + ", " + card5);
 
         saveNewCards([card1, card2, card3, card4, card5], packsOpened);
@@ -304,7 +338,7 @@ export default function BoosterPackOpener(key, action) {
                 backgroundImage: "url("+getCardArtURL(cardValue1)+")", 
                 backgroundSize: "100% 100%"
             }}>
-                {/* {cardValue1} */}
+                {card1New && <NewText></NewText>}
             </animated.div>
             <animated.div {...cardPos2} className='card' style={{
                 y: cardPos2.y,
@@ -315,7 +349,7 @@ export default function BoosterPackOpener(key, action) {
                 backgroundImage: "url("+getCardArtURL(cardValue2)+")", 
                 backgroundSize: "100% 100%"
             }}>
-                {/* {cardValue2} */}
+                {card2New && <NewText></NewText>}
             </animated.div>
             <animated.div {...cardPos3} className='card' style={{
                 y: cardPos3.y,
@@ -326,7 +360,7 @@ export default function BoosterPackOpener(key, action) {
                 backgroundImage: "url("+getCardArtURL(cardValue3)+")", 
                 backgroundSize: "100% 100%"
             }}>
-                {/* {cardValue3} */}
+                {card3New && <NewText></NewText>}
             </animated.div>
             <animated.div {...cardPos4} className='card' style={{
                 y: cardPos4.y,
@@ -337,7 +371,7 @@ export default function BoosterPackOpener(key, action) {
                 backgroundImage: "url("+getCardArtURL(cardValue4)+")", 
                 backgroundSize: "100% 100%"
             }}>
-                {/* {cardValue4} */}
+                {card4New && <NewText></NewText>}
             </animated.div>
             <animated.div {...cardPos5} className='card' style={{
                 y: cardPos5.y,
@@ -348,7 +382,7 @@ export default function BoosterPackOpener(key, action) {
                 backgroundImage: "url("+getCardArtURL(cardValue5)+")", 
                 backgroundSize: "100% 100%"
             }}>
-                {/* {cardValue5} */}
+                {card5New && <NewText></NewText>}
             </animated.div>
         </div>
         </div>
@@ -356,6 +390,7 @@ export default function BoosterPackOpener(key, action) {
 
         {!opened && unopenedPacks > 0 && <img src={openPackButton} alt='OPEN PACK' className='open_button' onClick={()=>{onOpenBoosterPack(1)}}></img>}
         {showResetButton && opened && <img src={nextPackButton} alt='NEXT PACK' className='open_button' onClick={()=>{onResetButtonClicked()}}></img>}
+        {!refreshClicked && !opened && unopenedPacks <= 0 && <button className='mobile_open_button' onClick={()=>{setRefreshClicked(true); getUnopenedPacks()}}>REFRESH</button>}
         </div>
     </div>
     );
