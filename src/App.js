@@ -27,7 +27,7 @@ export default function App(props) {
   return (
     <div className="App">
         <Router>
-      <header className="App-header" /*style={isWeb ? {backgroundColor: '#282c34'}:{backgroundColor:'#444444'}}*/>
+      <header className="App-header">
             <Link to='/' className='pagelinks' onClick={() => { }}>
               <img width={75} src={aboutButton} alt='ABOUT'></img>
             </Link>            

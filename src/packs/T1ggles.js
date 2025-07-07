@@ -3,18 +3,18 @@ import { BoosterPack } from './BoosterPack'
 export class T1ggles extends BoosterPack{
     
     static cards = new Map([
-        [0,  "https://i.imgur.com/Do3A58N.png"],
-        [1,  "https://i.imgur.com/RbpuLbu.png"],
-        [2,  "https://i.imgur.com/wiIzYw7.png"],
-        [3,  "https://i.imgur.com/VTpcYOW.png"],
-        [4,  "https://i.imgur.com/15DO1vi.png"],
-        [5,  "https://i.imgur.com/YEsjpk8.png"],
-        [6,  "https://i.imgur.com/arKSArg.png"],
-        [7,  "https://i.imgur.com/Zd3VmHT.png"],
-        [8,  "https://i.imgur.com/titl1T6.png"],
-        [9,  "https://i.imgur.com/OLquU1d.png"],
-        [10, "https://i.imgur.com/w7OjxC3.png"],
-        [11, "https://i.imgur.com/zgMEgJ3.png"],
+        [0,  "https://i.imgur.com/MzHtn0I.png"],
+        [1,  "https://i.imgur.com/XodAN5b.png"],
+        [2,  "https://i.imgur.com/r6FoRTO.png"],
+        [3,  "https://i.imgur.com/P10amsy.png"],
+        [4,  "https://i.imgur.com/Vuzbpf8.png"],
+        [5,  "https://i.imgur.com/758vn4e.png"],
+        [6,  "https://i.imgur.com/4u2Su8D.png"],
+        [7,  "https://i.imgur.com/ZW3x0fO.png"],
+        [8,  "https://i.imgur.com/weA1gh2.png"],
+        [9,  "https://i.imgur.com/y14UxGd.png"],
+        [10, "https://i.imgur.com/P9Q4iEW.png"],
+        [11, "https://i.imgur.com/u7meKja.png"],
     ]);
     
     static common = [0, 3, 6, 9];
