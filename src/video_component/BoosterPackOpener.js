@@ -6,6 +6,7 @@ import { SourSlimes } from '../packs/SourSlimes';
 import { T1ggles } from '../packs/T1ggles';
 import openPackButton from '../assets/open_pack_button.png'
 import nextPackButton from '../assets/next_pack_button.png'
+import refreshButton from '../assets/refresh_button.png'
 import newText from '../assets/new_text.png'
 
 export default function BoosterPackOpener(key, action) {
@@ -390,7 +391,7 @@ export default function BoosterPackOpener(key, action) {
 
         {!opened && unopenedPacks > 0 && <img src={openPackButton} alt='OPEN PACK' className='open_button' onClick={()=>{onOpenBoosterPack(1)}}></img>}
         {showResetButton && opened && <img src={nextPackButton} alt='NEXT PACK' className='open_button' onClick={()=>{onResetButtonClicked()}}></img>}
-        {!refreshClicked && !opened && unopenedPacks <= 0 && <button className='open_button' onClick={()=>{setRefreshClicked(true); getUnopenedPacks()}}>REFRESH</button>}
+        {!refreshClicked && !opened && unopenedPacks <= 0 && <img src={refreshButton} alt='REFRESH' className='open_button' onClick={()=>{setRefreshClicked(true); getUnopenedPacks()}}></img>}
         </div>
     </div>
     );

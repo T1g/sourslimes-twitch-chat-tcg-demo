@@ -6,6 +6,7 @@ import { SourSlimes } from '../packs/SourSlimes';
 import { T1ggles } from '../packs/T1ggles';
 import openPackButton from '../assets/open_pack_button.png'
 import nextPackButton from '../assets/next_pack_button.png'
+import refreshButton from '../assets/refresh_button.png'
 import newText from '../assets/new_text.png'
 
 export default function BoosterPackOpener(key, action) {
@@ -355,6 +356,7 @@ export default function BoosterPackOpener(key, action) {
                 backgroundImage: "url("+getCardArtURL(cardValue1)+")", 
                 backgroundSize: "100% 100%"
             }} onClick={()=>{if(card5Clicked && card4Clicked && card3Clicked && card2Clicked) setCard1Clicked(true)}}>
+                {card5Clicked && card4Clicked && card3Clicked && card2Clicked && card1New && <NewText></NewText>}
             </animated.div>}{!resetClicked &&
             <animated.div {...cardPos2} className='mobile_card' style={{
                 y: card2Clicked ? cardPos2Click.y : cardPos2.y,
@@ -405,7 +407,7 @@ export default function BoosterPackOpener(key, action) {
         <div className='mobile_pack_centered'>
         {!opened && unopenedPacks > 0 && <img src={openPackButton} alt='OPEN PACK' className='mobile_open_button' onClick={()=>{onOpenBoosterPack(1)}}></img>}
         {showResetButton && opened && card1Clicked && card2Clicked && card3Clicked && card4Clicked && card5Clicked && <img src={nextPackButton} alt='NEXT PACK' className='mobile_open_button' onClick={()=>{onResetButtonClicked()}}></img>}
-        {!refreshClicked && !opened && unopenedPacks <= 0 && <button className='mobile_open_button' onClick={()=>{setRefreshClicked(true); getUnopenedPacks()}}>REFRESH</button>}
+        {!refreshClicked && !opened && unopenedPacks <= 0 && <img src={refreshButton} alt='REFRESH' className='mobile_open_button' onClick={()=>{setRefreshClicked(true); getUnopenedPacks()}}></img>}
         </div>
     </div>
     );
