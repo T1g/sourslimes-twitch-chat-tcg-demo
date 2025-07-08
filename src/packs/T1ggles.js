@@ -31,9 +31,9 @@ export class T1ggles extends BoosterPack{
     }
 
     static drawCard = () => {
-        let commonThreshold = 900;
-        let holoThreshold = 990;
-        let cardRarity = this.getRandomInt(1000);
+        let commonThreshold = 9000;
+        let holoThreshold = 9990;
+        let cardRarity = this.getRandomInt(10000);
         if (cardRarity < commonThreshold){
             return this.common[Math.floor(Math.random()*this.common.length)];
         }

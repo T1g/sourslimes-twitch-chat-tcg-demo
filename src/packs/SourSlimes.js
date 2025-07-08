@@ -204,10 +204,10 @@ export class SourSlimes extends BoosterPack{
     }
 
     static drawCard = () => {
-        let commonThreshold = 900;
-        let holoThreshold = 990;
-        let cardRarity = this.getRandomInt(1000);
-        if (cardRarity === 999){
+        let commonThreshold = 9000;
+        let holoThreshold = 9990;
+        let cardRarity = this.getRandomInt(10000);
+        if (cardRarity >= 9998){
             return 60; //theres only one secret rare right now no need to do a random
         }
         else if (cardRarity < commonThreshold){
