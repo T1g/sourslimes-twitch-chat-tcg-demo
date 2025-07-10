@@ -16,7 +16,7 @@ export default function CardListView(key, action) {
     function getUserCardList() {
         window.Twitch.ext.onAuthorized(async (auth) => {
             if (!window.Twitch.ext.viewer.isLinked) return;
-            console.log(auth);
+            //console.log(auth);
             const queryResponse = await fetch(queryURL, {
                 type: 'GET',
                 method: 'GET',
@@ -27,8 +27,8 @@ export default function CardListView(key, action) {
                 }
             });
             const queryBody = await queryResponse.json();
-            console.log("GET Query Body:");
-            console.log(queryBody);
+            //console.log("GET Query Body:");
+            //console.log(queryBody);
             setCardsOwned(queryBody.cards_owned);
         })
     }

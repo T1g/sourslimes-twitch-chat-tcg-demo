@@ -113,7 +113,7 @@ export default function BoosterPackOpener(key, action) {
     function getUnopenedPacks() {
         window.Twitch.ext.onAuthorized(async (auth) => {
             if (!window.Twitch.ext.viewer.isLinked) return;
-            console.log(auth);
+            //console.log(auth);
             const queryResponse = await fetch(queryURL, {
                 type: 'GET',
                 method: 'GET',
@@ -124,8 +124,8 @@ export default function BoosterPackOpener(key, action) {
                 }
             });
             const queryBody = await queryResponse.json();
-            console.log("GET Query Body:");
-            console.log(queryBody);
+            //console.log("GET Query Body:");
+            //console.log(queryBody);
         
             setPackStates(auth, queryBody);
         })
@@ -196,8 +196,8 @@ export default function BoosterPackOpener(key, action) {
             const queryOptions = getSaveNewCardsOptions(auth, newCards, packsOpened);
             const queryResponse = await fetch(queryURL, queryOptions);
             const queryBody = await queryResponse.json();
-            console.log("PUT Query Body:");
-            console.log(queryBody);
+            //console.log("PUT Query Body:");
+            //console.log(queryBody);
             setPackStates(auth, queryBody);
         })
         
@@ -213,7 +213,7 @@ export default function BoosterPackOpener(key, action) {
     }
 
     const onOpenBoosterPack = (packsOpened) => {
-        console.log("OPENED PACK");
+        //console.log("OPENED PACK");
         setText("You got Cards!");
         setOpened(true);
 
@@ -252,7 +252,7 @@ export default function BoosterPackOpener(key, action) {
             setCard5New(true);
         }
 
-        console.log("cards pulled: " + card1 + ", " + card2 + ", " + card3 + ", " + card4 + ", " + card5);
+        //console.log("cards pulled: " + card1 + ", " + card2 + ", " + card3 + ", " + card4 + ", " + card5);
 
         saveNewCards([card1, card2, card3, card4, card5], packsOpened);
         
