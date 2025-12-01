@@ -91,116 +91,15 @@ export default function BoosterPackOpener(key, action) {
         setCard5New(false);
     }
 
-    function setPackStates(auth, queryBody){
-        if(auth.channelId === sourSlimesId){
-            setUnopenedPacks(queryBody.sourslimes_packs);
-        }
-        else if(auth.channelId === t1gglesId){
-            setUnopenedPacks(queryBody.t1ggles_packs);
-        }
-        else{
-            setUnopenedPacks(queryBody.generic_packs);
-        }
-        setSourSlimesPacks(queryBody.sourslimes_packs);
-        setT1gglesPacks(queryBody.t1ggles_packs);
-        setGenericPacks(queryBody.generic_packs);
-        setChannelId(auth.channelId);
-        setCardsOwned(queryBody.cards_owned);
+    function getUnopenedPacks() {
+        setSourSlimesPacks(1000);
+        setT1gglesPacks(1000);
+        setGenericPacks(1000);
+        setUnopenedPacks(1000);
+        setChannelId(sourSlimesId);
+        setCardsOwned(new Array(63).fill(1));
         setRefreshClicked(false);
         setDataFetched(true);
-    }
-
-    function getUnopenedPacks() {
-        window.Twitch.ext.onAuthorized(async (auth) => {
-            if (!window.Twitch.ext.viewer.isLinked) return;
-            //console.log(auth);
-            const queryResponse = await fetch(queryURL, {
-                type: 'GET',
-                method: 'GET',
-                url: queryURL,
-                contentType: 'application/json',
-                headers: {
-                    Authorization: bearerPrefix + auth.token,
-                }
-            });
-            const queryBody = await queryResponse.json();
-            //console.log("GET Query Body:");
-            //console.log(queryBody);
-        
-            setPackStates(auth, queryBody);
-        })
-    }
-
-    function getSaveNewCardsOptions(auth, newCards, packsOpened){
-        let options = {};
-        if(auth.channelId === sourSlimesId){
-            options = {
-                type: 'PUT',
-                method: 'PUT',
-                url: queryURL,
-                contentType: 'application/json',
-                headers: {
-                    Authorization: bearerPrefix + auth.token,
-                },
-                body:JSON.stringify({
-                    cards_pulled: newCards,
-                    t1ggles_packs: 0,
-                    sourslimes_packs: packsOpened,
-                    generic_packs: 0
-                }),
-            }
-
-        }
-        else if(auth.channelId === t1gglesId){
-            options = {
-                type: 'PUT',
-                method: 'PUT',
-                url: queryURL,
-                contentType: 'application/json',
-                headers: {
-                    Authorization: bearerPrefix + auth.token,
-                },
-                body:JSON.stringify({
-                    cards_pulled: newCards,
-                    t1ggles_packs:  packsOpened,
-                    sourslimes_packs: 0,
-                    generic_packs: 0
-                }),
-            }
-        }
-        else{
-            options = {
-                type: 'PUT',
-                method: 'PUT',
-                url: queryURL,
-                contentType: 'application/json',
-                headers: {
-                    Authorization: bearerPrefix + auth.token,
-                },
-                body:JSON.stringify({
-                    cards_pulled: newCards,
-                    t1ggles_packs: 0,
-                    sourslimes_packs: 0,
-                    generic_packs: packsOpened
-                }),
-            }
-        }
-
-        return options;
-    }
-
-    function saveNewCards(newCards, packsOpened){
-        window.Twitch.ext.onAuthorized(async (auth) => {
-            if (!window.Twitch.ext.viewer.isLinked) return;
-
-            const queryOptions = getSaveNewCardsOptions(auth, newCards, packsOpened);
-            const queryResponse = await fetch(queryURL, queryOptions);
-            const queryBody = await queryResponse.json();
-            //console.log("PUT Query Body:");
-            //console.log(queryBody);
-            setPackStates(auth, queryBody);
-        })
-        
     }
 
     useEffect(() => {
@@ -251,11 +150,6 @@ export default function BoosterPackOpener(key, action) {
         if(cardsOwned[card5] === 0){
             setCard5New(true);
         }
-
-        //console.log("cards pulled: " + card1 + ", " + card2 + ", " + card3 + ", " + card4 + ", " + card5);
-
-        saveNewCards([card1, card2, card3, card4, card5], packsOpened);
-        
     };
 
     function getCardArtURL(cardNumber){

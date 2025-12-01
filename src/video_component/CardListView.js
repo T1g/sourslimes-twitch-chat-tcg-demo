@@ -14,23 +14,7 @@ export default function CardListView(key, action) {
     const queryURL = 'https://pma02bw842.execute-api.us-east-2.amazonaws.com/TTCT-API/Query';
 
     function getUserCardList() {
-        window.Twitch.ext.onAuthorized(async (auth) => {
-            if (!window.Twitch.ext.viewer.isLinked) return;
-            //console.log(auth);
-            const queryResponse = await fetch(queryURL, {
-                type: 'GET',
-                method: 'GET',
-                url: queryURL,
-                contentType: 'application/json',
-                headers: {
-                    Authorization: bearerPrefix + auth.token,
-                }
-            });
-            const queryBody = await queryResponse.json();
-            //console.log("GET Query Body:");
-            //console.log(queryBody);
-            setCardsOwned(queryBody.cards_owned);
-        })
+        setCardsOwned(new Array(63).fill(1));
     }
 
     useEffect(() => {

@@ -41,8 +41,8 @@ export default function App(props) {
           <body className='App-body'>
           <Routes>
             <Route path="/" element={<About/>} />
-            <Route path="/boosterpack" element={isWeb ? <BoosterPackOpener/> : <MobileBoosterPackOpener/>} />
-            <Route path="/collection" element={isWeb ? <CardListView/> : <MobileCardListView/>} />
+            <Route path="/boosterpack" element={!isWeb ? <BoosterPackOpener/> : <MobileBoosterPackOpener/>} />
+            <Route path="/collection" element={!isWeb ? <CardListView/> : <MobileCardListView/>} />
           </Routes>
           </body>
         </Router>
